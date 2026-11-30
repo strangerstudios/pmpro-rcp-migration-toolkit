@@ -49,7 +49,7 @@ abstract class PMProRCPMT_Migration_Step {
 
 		// Verify nonce.
 		if ( ! isset( $_POST['pmprorcpmt_migration_step_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['pmprorcpmt_migration_step_nonce'] ) ), 'pmprorcpmt_migration_step_' . static::get_step_slug() ) ) {
-			wp_die( esc_html__( 'Nonce verification failed. Please try again.', 'pmpro-restrict-content-pro-migration-toolkit' ) );
+			wp_die( esc_html__( 'Nonce verification failed. Please try again.', 'pmpro-rcp-migration-toolkit' ) );
 		}
 
 		// Process the step after nonce verification.

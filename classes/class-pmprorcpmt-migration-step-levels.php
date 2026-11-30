@@ -15,7 +15,7 @@ class PMProRCPMT_Migration_Step_Levels extends PMProRCPMT_Migration_Step {
 	 * @return string The step name.
 	 */
 	static public function get_step_name() {
-		return esc_html__( 'Migrate Membership Levels', 'pmpro-restrict-content-pro-migration-toolkit' );
+		return esc_html__( 'Migrate Membership Levels', 'pmpro-rcp-migration-toolkit' );
 	}
 
 	/**
@@ -45,7 +45,7 @@ class PMProRCPMT_Migration_Step_Levels extends PMProRCPMT_Migration_Step {
 		// If there are no RCP levels, there is nothing to migrate.
 		if ( empty( $rcp_levels ) ) {
 			?>
-			<p><?php esc_html_e( 'No Restrict Content Pro membership levels found.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></p>
+			<p><?php esc_html_e( 'No Restrict Content Pro membership levels found.', 'pmpro-rcp-migration-toolkit' ); ?></p>
 			<?php
 			return;
 		}
@@ -60,71 +60,71 @@ class PMProRCPMT_Migration_Step_Levels extends PMProRCPMT_Migration_Step {
 				<?php
 				printf(
 					/* translators: %d: number of RCP membership levels */
-					esc_html( _n( 'Found %d Restrict Content Pro membership level.', 'Found %d Restrict Content Pro membership levels.', count( $rcp_levels ), 'pmpro-restrict-content-pro-migration-toolkit' ) ),
+					esc_html( _n( 'Found %d Restrict Content Pro membership level.', 'Found %d Restrict Content Pro membership levels.', count( $rcp_levels ), 'pmpro-rcp-migration-toolkit' ) ),
 					count( $rcp_levels )
 				);
 				?>
 			</p>
-			<h4><?php esc_html_e( 'What Will Be Migrated', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></h4>
+			<h4><?php esc_html_e( 'What Will Be Migrated', 'pmpro-rcp-migration-toolkit' ); ?></h4>
 			<ul>
-				<li><?php esc_html_e( 'Membership level names and descriptions', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
-				<li><?php esc_html_e( 'Price and signup fee (the fee is added to the initial payment)', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
-				<li><?php esc_html_e( 'Recurring billing (billing amount, cycle number, and cycle period from the level duration)', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
-				<li><?php esc_html_e( 'Membership expiration for free or non-renewing levels with a duration', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
-				<li><?php esc_html_e( 'Lifetime (unlimited duration) levels as non-expiring levels', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
-				<li><?php esc_html_e( 'Free trials, as a delayed first recurring payment (requires PMPro 3.9 or later)', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
-				<li><?php esc_html_e( 'Payment plans (maximum renewals) as a billing cycle limit', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
-				<li><?php esc_html_e( 'Level status (inactive levels will not allow new signups) and display order', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
-				<li><?php esc_html_e( 'All levels are placed in one level group that follows your RCP "multiple memberships" setting', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
+				<li><?php esc_html_e( 'Membership level names and descriptions', 'pmpro-rcp-migration-toolkit' ); ?></li>
+				<li><?php esc_html_e( 'Price and signup fee (the fee is added to the initial payment)', 'pmpro-rcp-migration-toolkit' ); ?></li>
+				<li><?php esc_html_e( 'Recurring billing (billing amount, cycle number, and cycle period from the level duration)', 'pmpro-rcp-migration-toolkit' ); ?></li>
+				<li><?php esc_html_e( 'Membership expiration for free or non-renewing levels with a duration', 'pmpro-rcp-migration-toolkit' ); ?></li>
+				<li><?php esc_html_e( 'Lifetime (unlimited duration) levels as non-expiring levels', 'pmpro-rcp-migration-toolkit' ); ?></li>
+				<li><?php esc_html_e( 'Free trials, as a delayed first recurring payment (requires PMPro 3.9 or later)', 'pmpro-rcp-migration-toolkit' ); ?></li>
+				<li><?php esc_html_e( 'Payment plans (maximum renewals) as a billing cycle limit', 'pmpro-rcp-migration-toolkit' ); ?></li>
+				<li><?php esc_html_e( 'Level status (inactive levels will not allow new signups) and display order', 'pmpro-rcp-migration-toolkit' ); ?></li>
+				<li><?php esc_html_e( 'All levels are placed in one level group that follows your RCP "multiple memberships" setting', 'pmpro-rcp-migration-toolkit' ); ?></li>
 			</ul>
 
-			<h4><?php esc_html_e( 'Not Migrated', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></h4>
+			<h4><?php esc_html_e( 'Not Migrated', 'pmpro-rcp-migration-toolkit' ); ?></h4>
 			<ul>
 				<li>
-					<strong><?php esc_html_e( 'User Role Granted by the Level:', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
+					<strong><?php esc_html_e( 'User Role Granted by the Level:', 'pmpro-rcp-migration-toolkit' ); ?></strong>
 					<?php
 					printf(
 						/* translators: %s: Link to the Roles Add On */
-						esc_html__( 'Use the %s if members need a specific WordPress role.', 'pmpro-restrict-content-pro-migration-toolkit' ),
-						'<a href="https://www.paidmembershipspro.com/add-ons/pmpro-roles/" target="_blank">' . esc_html__( 'Roles Add On', 'pmpro-restrict-content-pro-migration-toolkit' ) . '</a>'
+						esc_html__( 'Use the %s if members need a specific WordPress role.', 'pmpro-rcp-migration-toolkit' ),
+						'<a href="https://www.paidmembershipspro.com/add-ons/pmpro-roles/" target="_blank">' . esc_html__( 'Roles Add On', 'pmpro-rcp-migration-toolkit' ) . '</a>'
 					);
 					?>
 				</li>
 				<li>
-					<strong><?php esc_html_e( 'Access Levels (0-10):', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
-					<?php esc_html_e( 'PMPro does not use numeric access levels. They are used during the Content Restrictions step to decide which PMPro levels get access, then discarded.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?>
+					<strong><?php esc_html_e( 'Access Levels (0-10):', 'pmpro-rcp-migration-toolkit' ); ?></strong>
+					<?php esc_html_e( 'PMPro does not use numeric access levels. They are used during the Content Restrictions step to decide which PMPro levels get access, then discarded.', 'pmpro-rcp-migration-toolkit' ); ?>
 				</li>
 				<li>
-					<strong><?php esc_html_e( 'What Happens After the Final Payment-Plan Payment:', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
-					<?php esc_html_e( 'RCP\'s "grant lifetime access" / "end membership" choice is not copied. Review levels with a billing cycle limit and set an expiration if needed.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?>
+					<strong><?php esc_html_e( 'What Happens After the Final Payment-Plan Payment:', 'pmpro-rcp-migration-toolkit' ); ?></strong>
+					<?php esc_html_e( 'RCP\'s "grant lifetime access" / "end membership" choice is not copied. Review levels with a billing cycle limit and set an expiration if needed.', 'pmpro-rcp-migration-toolkit' ); ?>
 				</li>
 				<li>
-					<strong><?php esc_html_e( 'Exact Trial Lengths in Months or Years:', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
-					<?php esc_html_e( 'PMPro delays the first payment by a number of days, so month and year trials are converted at 30 and 365 days.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?>
+					<strong><?php esc_html_e( 'Exact Trial Lengths in Months or Years:', 'pmpro-rcp-migration-toolkit' ); ?></strong>
+					<?php esc_html_e( 'PMPro delays the first payment by a number of days, so month and year trials are converted at 30 and 365 days.', 'pmpro-rcp-migration-toolkit' ); ?>
 				</li>
 				<li>
-					<strong><?php esc_html_e( 'Signup Fees on Trial Levels:', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
-					<?php esc_html_e( 'Levels with a free trial start with a $0 initial payment.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?>
+					<strong><?php esc_html_e( 'Signup Fees on Trial Levels:', 'pmpro-rcp-migration-toolkit' ); ?></strong>
+					<?php esc_html_e( 'Levels with a free trial start with a $0 initial payment.', 'pmpro-rcp-migration-toolkit' ); ?>
 				</li>
 				<li>
-					<strong><?php esc_html_e( 'Proration on Upgrades and Downgrades', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
+					<strong><?php esc_html_e( 'Proration on Upgrades and Downgrades', 'pmpro-rcp-migration-toolkit' ); ?></strong>
 				</li>
 			</ul>
 
-			<h4><?php esc_html_e( 'After Migration', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></h4>
+			<h4><?php esc_html_e( 'After Migration', 'pmpro-rcp-migration-toolkit' ); ?></h4>
 			<p>
 				<?php
 				printf(
 					/* translators: %s: Link to PMPro membership levels admin page */
-					esc_html__( 'Review your levels at %s to confirm pricing, trials, and expiration settings.', 'pmpro-restrict-content-pro-migration-toolkit' ),
-					'<a href="' . esc_url( admin_url( 'admin.php?page=pmpro-membershiplevels' ) ) . '">' . esc_html__( 'Memberships > Settings > Levels', 'pmpro-restrict-content-pro-migration-toolkit' ) . '</a>'
+					esc_html__( 'Review your levels at %s to confirm pricing, trials, and expiration settings.', 'pmpro-rcp-migration-toolkit' ),
+					'<a href="' . esc_url( admin_url( 'admin.php?page=pmpro-membershiplevels' ) ) . '">' . esc_html__( 'Memberships > Settings > Levels', 'pmpro-rcp-migration-toolkit' ) . '</a>'
 				);
 				?>
 			</p>
 
-			<button class="button button-primary" type="submit" name="level-step-action" value="migrate_levels"><?php esc_html_e( 'Migrate All Levels Now', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></button>
+			<button class="button button-primary" type="submit" name="level-step-action" value="migrate_levels"><?php esc_html_e( 'Migrate All Levels Now', 'pmpro-rcp-migration-toolkit' ); ?></button>
 			<hr />
-			<a href="#" id="pmprorcpmt_show_manual_level_mapping"><?php esc_html_e( 'Or, map levels manually', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></a>
+			<a href="#" id="pmprorcpmt_show_manual_level_mapping"><?php esc_html_e( 'Or, map levels manually', 'pmpro-rcp-migration-toolkit' ); ?></a>
 			<script type="text/javascript">
 				jQuery(document).ready(function($) {
 					$('#pmprorcpmt_show_manual_level_mapping').click(function(e) {
@@ -144,10 +144,10 @@ class PMProRCPMT_Migration_Step_Levels extends PMProRCPMT_Migration_Step {
 			<table class="widefat striped" style="max-width: 900px;">
 				<thead>
 					<tr>
-						<th scope="col"><?php esc_html_e( 'RCP Level', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'RCP Pricing', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Access Level', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Map to PMPro Level', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'RCP Level', 'pmpro-rcp-migration-toolkit' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'RCP Pricing', 'pmpro-rcp-migration-toolkit' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Access Level', 'pmpro-rcp-migration-toolkit' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Map to PMPro Level', 'pmpro-rcp-migration-toolkit' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -163,7 +163,7 @@ class PMProRCPMT_Migration_Step_Levels extends PMProRCPMT_Migration_Step {
 						<td><?php echo esc_html( (int) $rcp_level->level ); ?></td>
 						<td>
 							<select name="pmprorcpmt_level_map[<?php echo esc_attr( $rcp_level_id ); ?>]">
-								<option value=""><?php esc_html_e( 'Select PMPro Level', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></option>
+								<option value=""><?php esc_html_e( 'Select PMPro Level', 'pmpro-rcp-migration-toolkit' ); ?></option>
 								<?php
 								foreach ( $pmpro_levels as $level ) {
 									?>
@@ -181,7 +181,7 @@ class PMProRCPMT_Migration_Step_Levels extends PMProRCPMT_Migration_Step {
 				?>
 				</tbody>
 			</table>
-			<p><button class="button button-primary" type="submit" name="level-step-action" value="save_level_map"><?php esc_html_e( 'Save Level Map', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></button></p>
+			<p><button class="button button-primary" type="submit" name="level-step-action" value="save_level_map"><?php esc_html_e( 'Save Level Map', 'pmpro-rcp-migration-toolkit' ); ?></button></p>
 		</div>
 		<?php
 	}
@@ -195,20 +195,20 @@ class PMProRCPMT_Migration_Step_Levels extends PMProRCPMT_Migration_Step {
 	static public function describe_rcp_pricing( $rcp_level ) {
 		$price = (float) $rcp_level->price;
 		if ( $price <= 0 && (int) $rcp_level->duration <= 0 ) {
-			return __( 'Free, lifetime', 'pmpro-restrict-content-pro-migration-toolkit' );
+			return __( 'Free, lifetime', 'pmpro-rcp-migration-toolkit' );
 		}
 
-		$text = $price > 0 ? pmpro_formatPrice( $price ) : __( 'Free', 'pmpro-restrict-content-pro-migration-toolkit' );
+		$text = $price > 0 ? pmpro_formatPrice( $price ) : __( 'Free', 'pmpro-rcp-migration-toolkit' );
 		if ( (int) $rcp_level->duration > 0 ) {
 			$text .= ' / ' . (int) $rcp_level->duration . ' ' . $rcp_level->duration_unit . ( (int) $rcp_level->duration > 1 ? 's' : '' );
 		} else {
-			$text .= ' ' . __( 'lifetime', 'pmpro-restrict-content-pro-migration-toolkit' );
+			$text .= ' ' . __( 'lifetime', 'pmpro-rcp-migration-toolkit' );
 		}
 		if ( (float) $rcp_level->fee != 0 ) {
-			$text .= ', ' . sprintf( __( 'fee %s', 'pmpro-restrict-content-pro-migration-toolkit' ), pmpro_formatPrice( (float) $rcp_level->fee ) );
+			$text .= ', ' . sprintf( __( 'fee %s', 'pmpro-rcp-migration-toolkit' ), pmpro_formatPrice( (float) $rcp_level->fee ) );
 		}
 		if ( (int) $rcp_level->trial_duration > 0 ) {
-			$text .= ', ' . sprintf( __( '%1$d %2$s trial', 'pmpro-restrict-content-pro-migration-toolkit' ), (int) $rcp_level->trial_duration, $rcp_level->trial_duration_unit );
+			$text .= ', ' . sprintf( __( '%1$d %2$s trial', 'pmpro-rcp-migration-toolkit' ), (int) $rcp_level->trial_duration, $rcp_level->trial_duration_unit );
 		}
 		return $text;
 	}
@@ -228,7 +228,7 @@ class PMProRCPMT_Migration_Step_Levels extends PMProRCPMT_Migration_Step {
 			// If the level map is not empty, do not run the migration again.
 			$level_map = get_option( 'pmprorcpmt_level_map', array() );
 			if ( ! empty( $level_map ) ) {
-				wp_die( esc_html__( 'Level migration has already been completed. To re-run the migration, please clear the existing level map first.', 'pmpro-restrict-content-pro-migration-toolkit' ) );
+				wp_die( esc_html__( 'Level migration has already been completed. To re-run the migration, please clear the existing level map first.', 'pmpro-rcp-migration-toolkit' ) );
 			}
 
 			$rcp_levels   = pmprorcpmt_get_rcp_levels();
@@ -237,7 +237,7 @@ class PMProRCPMT_Migration_Step_Levels extends PMProRCPMT_Migration_Step {
 
 			// RCP either allows one membership per customer or multiple. Mirror that with a single PMPro level group.
 			$allow_multiple = ! empty( $rcp_settings['multiple_memberships'] );
-			$group_id       = pmpro_create_level_group( __( 'Restrict Content Pro Levels', 'pmpro-restrict-content-pro-migration-toolkit' ), $allow_multiple );
+			$group_id       = pmpro_create_level_group( __( 'Restrict Content Pro Levels', 'pmpro-rcp-migration-toolkit' ), $allow_multiple );
 
 			foreach ( $rcp_levels as $rcp_level_id => $rcp_level ) {
 				$price    = (float) $rcp_level->price;
@@ -295,7 +295,7 @@ class PMProRCPMT_Migration_Step_Levels extends PMProRCPMT_Migration_Step {
 			// Break the PMPro levels cache to reflect new levels.
 			pmpro_getAllLevels( true, true, true );
 
-			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( sprintf( _n( 'Migrated %d membership level.', 'Migrated %d membership levels.', count( $level_map ), 'pmpro-restrict-content-pro-migration-toolkit' ), count( $level_map ) ) ) . '</p></div>';
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( sprintf( _n( 'Migrated %d membership level.', 'Migrated %d membership levels.', count( $level_map ), 'pmpro-rcp-migration-toolkit' ), count( $level_map ) ) ) . '</p></div>';
 		} elseif ( 'save_level_map' === $action ) {
 			// Save the manually submitted level mapping.
 			$new_level_map = array();

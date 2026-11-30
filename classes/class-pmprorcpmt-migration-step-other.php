@@ -15,7 +15,7 @@ class PMProRCPMT_Migration_Step_Other extends PMProRCPMT_Migration_Step {
 	 * @return string The step name.
 	 */
 	static public function get_step_name() {
-		return esc_html__( 'Migrate Other Settings', 'pmpro-restrict-content-pro-migration-toolkit' );
+		return esc_html__( 'Migrate Other Settings', 'pmpro-rcp-migration-toolkit' );
 	}
 
 	/**
@@ -45,75 +45,75 @@ class PMProRCPMT_Migration_Step_Other extends PMProRCPMT_Migration_Step {
 		$rcp_settings   = pmprorcpmt_get_rcp_settings();
 		$discount_count = pmprorcpmt_table_exists( 'discounts' ) ? (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . pmprorcpmt_table( 'discounts' ) ) : 0;
 		?>
-		<h4><?php esc_html_e( 'What Will Be Migrated', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></h4>
+		<h4><?php esc_html_e( 'What Will Be Migrated', 'pmpro-rcp-migration-toolkit' ); ?></h4>
 		<ul>
 			<li>
-				<strong><?php esc_html_e( 'Membership Pages:', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
-				<?php esc_html_e( 'Account, Billing, Cancel, Checkout, Confirmation, Orders, Levels, Login, and Profile pages will be created if PMPro has none yet.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?>
+				<strong><?php esc_html_e( 'Membership Pages:', 'pmpro-rcp-migration-toolkit' ); ?></strong>
+				<?php esc_html_e( 'Account, Billing, Cancel, Checkout, Confirmation, Orders, Levels, Login, and Profile pages will be created if PMPro has none yet.', 'pmpro-rcp-migration-toolkit' ); ?>
 			</li>
 			<li>
-				<strong><?php esc_html_e( 'Payment Currency:', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
+				<strong><?php esc_html_e( 'Payment Currency:', 'pmpro-rcp-migration-toolkit' ); ?></strong>
 				<?php
 				if ( ! empty( $rcp_settings['currency'] ) ) {
 					/* translators: %s: currency code */
-					printf( esc_html__( 'Your RCP currency (%s) will be applied to PMPro.', 'pmpro-restrict-content-pro-migration-toolkit' ), esc_html( $rcp_settings['currency'] ) );
+					printf( esc_html__( 'Your RCP currency (%s) will be applied to PMPro.', 'pmpro-rcp-migration-toolkit' ), esc_html( $rcp_settings['currency'] ) );
 				} else {
-					esc_html_e( 'Your RCP currency setting will be applied to PMPro.', 'pmpro-restrict-content-pro-migration-toolkit' );
+					esc_html_e( 'Your RCP currency setting will be applied to PMPro.', 'pmpro-rcp-migration-toolkit' );
 				}
 				?>
 			</li>
 			<li>
-				<strong><?php esc_html_e( 'Business Name and Address:', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
-				<?php esc_html_e( 'From your RCP invoice settings. RCP stores city, state, and postal code in one line, which is copied into the PMPro City field for you to split.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?>
+				<strong><?php esc_html_e( 'Business Name and Address:', 'pmpro-rcp-migration-toolkit' ); ?></strong>
+				<?php esc_html_e( 'From your RCP invoice settings. RCP stores city, state, and postal code in one line, which is copied into the PMPro City field for you to split.', 'pmpro-rcp-migration-toolkit' ); ?>
 			</li>
 		</ul>
 
-		<h4><?php esc_html_e( 'Not Migrated', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></h4>
+		<h4><?php esc_html_e( 'Not Migrated', 'pmpro-rcp-migration-toolkit' ); ?></h4>
 		<ul>
 			<li>
-				<strong><?php esc_html_e( 'Discount Codes:', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
+				<strong><?php esc_html_e( 'Discount Codes:', 'pmpro-rcp-migration-toolkit' ); ?></strong>
 				<?php
 				printf(
 					/* translators: 1: number of RCP discount codes, 2: Link to PMPro discount codes admin page */
-					esc_html__( '%1$d RCP discount codes found. Recreate the ones you still need at %2$s.', 'pmpro-restrict-content-pro-migration-toolkit' ),
+					esc_html__( '%1$d RCP discount codes found. Recreate the ones you still need at %2$s.', 'pmpro-rcp-migration-toolkit' ),
 					(int) $discount_count,
-					'<a href="' . esc_url( admin_url( 'admin.php?page=pmpro-discountcodes' ) ) . '">' . esc_html__( 'Memberships > Discount Codes', 'pmpro-restrict-content-pro-migration-toolkit' ) . '</a>'
+					'<a href="' . esc_url( admin_url( 'admin.php?page=pmpro-discountcodes' ) ) . '">' . esc_html__( 'Memberships > Discount Codes', 'pmpro-rcp-migration-toolkit' ) . '</a>'
 				);
 				?>
 			</li>
 			<li>
-				<strong><?php esc_html_e( 'Email Templates and Renewal/Expiration Reminders:', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
+				<strong><?php esc_html_e( 'Email Templates and Renewal/Expiration Reminders:', 'pmpro-rcp-migration-toolkit' ); ?></strong>
 				<?php
 				printf(
 					/* translators: %s: Link to PMPro email templates admin page */
-					esc_html__( 'Configure email templates and reminders at %s.', 'pmpro-restrict-content-pro-migration-toolkit' ),
-					'<a href="' . esc_url( admin_url( 'admin.php?page=pmpro-emailtemplates' ) ) . '">' . esc_html__( 'Memberships > Settings > Email Templates', 'pmpro-restrict-content-pro-migration-toolkit' ) . '</a>'
+					esc_html__( 'Configure email templates and reminders at %s.', 'pmpro-rcp-migration-toolkit' ),
+					'<a href="' . esc_url( admin_url( 'admin.php?page=pmpro-emailtemplates' ) ) . '">' . esc_html__( 'Memberships > Settings > Email Templates', 'pmpro-rcp-migration-toolkit' ) . '</a>'
 				);
 				?>
 			</li>
 			<li>
-				<strong><?php esc_html_e( 'Invoice Header, Footer, Logo, and Notes', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
+				<strong><?php esc_html_e( 'Invoice Header, Footer, Logo, and Notes', 'pmpro-rcp-migration-toolkit' ); ?></strong>
 			</li>
 			<li>
-				<strong><?php esc_html_e( 'Login Redirects, Login Sharing Prevention, and Email Verification Settings', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
+				<strong><?php esc_html_e( 'Login Redirects, Login Sharing Prevention, and Email Verification Settings', 'pmpro-rcp-migration-toolkit' ); ?></strong>
 			</li>
 			<li>
-				<strong><?php esc_html_e( 'Group Accounts (RCP Group Accounts Add-on):', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
+				<strong><?php esc_html_e( 'Group Accounts (RCP Group Accounts Add-on):', 'pmpro-rcp-migration-toolkit' ); ?></strong>
 				<?php
 				printf(
 					/* translators: %s: Link to Group Accounts Add On */
-					esc_html__( 'Use the %s to enable group/corporate membership functionality.', 'pmpro-restrict-content-pro-migration-toolkit' ),
-					'<a href="https://www.paidmembershipspro.com/add-ons/group-accounts/" target="_blank">' . esc_html__( 'Group Accounts Add On', 'pmpro-restrict-content-pro-migration-toolkit' ) . '</a>'
+					esc_html__( 'Use the %s to enable group/corporate membership functionality.', 'pmpro-rcp-migration-toolkit' ),
+					'<a href="https://www.paidmembershipspro.com/add-ons/group-accounts/" target="_blank">' . esc_html__( 'Group Accounts Add On', 'pmpro-rcp-migration-toolkit' ) . '</a>'
 				);
 				?>
 			</li>
 			<li>
-				<strong><?php esc_html_e( 'Your RCP Registration and Account Pages:', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
-				<?php esc_html_e( 'They are left in place. Unpublish or redirect them once the new PMPro pages are live.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?>
+				<strong><?php esc_html_e( 'Your RCP Registration and Account Pages:', 'pmpro-rcp-migration-toolkit' ); ?></strong>
+				<?php esc_html_e( 'They are left in place. Unpublish or redirect them once the new PMPro pages are live.', 'pmpro-rcp-migration-toolkit' ); ?>
 			</li>
 		</ul>
 
-		<button class="button button-primary" type="submit"><?php esc_html_e( 'Migrate Other Settings', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></button>
+		<button class="button button-primary" type="submit"><?php esc_html_e( 'Migrate Other Settings', 'pmpro-rcp-migration-toolkit' ); ?></button>
 		<?php
 	}
 
@@ -132,15 +132,15 @@ class PMProRCPMT_Migration_Step_Other extends PMProRCPMT_Migration_Step {
 				empty( $pmpro_pages['levels'] ) &&
 				empty( $pmpro_pages['member_profile_edit'] ) ) {
 			$pages = array();
-			$pages['account']             = __( 'Membership Account', 'pmpro-restrict-content-pro-migration-toolkit' );
-			$pages['billing']             = __( 'Membership Billing', 'pmpro-restrict-content-pro-migration-toolkit' );
-			$pages['cancel']              = __( 'Membership Cancel', 'pmpro-restrict-content-pro-migration-toolkit' );
-			$pages['checkout']            = __( 'Membership Checkout', 'pmpro-restrict-content-pro-migration-toolkit' );
-			$pages['confirmation']        = __( 'Membership Confirmation', 'pmpro-restrict-content-pro-migration-toolkit' );
-			$pages['invoice']             = __( 'Membership Orders', 'pmpro-restrict-content-pro-migration-toolkit' );
-			$pages['levels']              = __( 'Membership Levels', 'pmpro-restrict-content-pro-migration-toolkit' );
-			$pages['login']               = __( 'Log In', 'pmpro-restrict-content-pro-migration-toolkit' );
-			$pages['member_profile_edit'] = __( 'Your Profile', 'pmpro-restrict-content-pro-migration-toolkit' );
+			$pages['account']             = __( 'Membership Account', 'pmpro-rcp-migration-toolkit' );
+			$pages['billing']             = __( 'Membership Billing', 'pmpro-rcp-migration-toolkit' );
+			$pages['cancel']              = __( 'Membership Cancel', 'pmpro-rcp-migration-toolkit' );
+			$pages['checkout']            = __( 'Membership Checkout', 'pmpro-rcp-migration-toolkit' );
+			$pages['confirmation']        = __( 'Membership Confirmation', 'pmpro-rcp-migration-toolkit' );
+			$pages['invoice']             = __( 'Membership Orders', 'pmpro-rcp-migration-toolkit' );
+			$pages['levels']              = __( 'Membership Levels', 'pmpro-rcp-migration-toolkit' );
+			$pages['login']               = __( 'Log In', 'pmpro-rcp-migration-toolkit' );
+			$pages['member_profile_edit'] = __( 'Your Profile', 'pmpro-rcp-migration-toolkit' );
 			pmpro_generatePages( $pages );
 		}
 
@@ -172,6 +172,6 @@ class PMProRCPMT_Migration_Step_Other extends PMProRCPMT_Migration_Step {
 
 		update_option( 'pmprorcpmt_other_settings_migrated', time(), false );
 
-		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Other settings migrated.', 'pmpro-restrict-content-pro-migration-toolkit' ) . '</p></div>';
+		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Other settings migrated.', 'pmpro-rcp-migration-toolkit' ) . '</p></div>';
 	}
 }

@@ -15,7 +15,7 @@ class PMProRCPMT_Migration_Step_Users extends PMProRCPMT_Migration_Step {
 	 * @return string The step name.
 	 */
 	static public function get_step_name() {
-		return esc_html__( 'Migrate Members and Subscriptions', 'pmpro-restrict-content-pro-migration-toolkit' );
+		return esc_html__( 'Migrate Members and Subscriptions', 'pmpro-rcp-migration-toolkit' );
 	}
 
 	/**
@@ -76,14 +76,14 @@ class PMProRCPMT_Migration_Step_Users extends PMProRCPMT_Migration_Step {
 
 		if ( 'in_progress' === static::get_step_status() ) {
 			?>
-			<p><?php esc_html_e( 'Members are being migrated in the background. Refresh this page to check progress.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></p>
+			<p><?php esc_html_e( 'Members are being migrated in the background. Refresh this page to check progress.', 'pmpro-rcp-migration-toolkit' ); ?></p>
 			<?php
 			return;
 		}
 
 		if ( empty( get_option( 'pmprorcpmt_level_map' ) ) ) {
 			?>
-			<p><?php esc_html_e( 'Please migrate or map your membership levels first.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></p>
+			<p><?php esc_html_e( 'Please migrate or map your membership levels first.', 'pmpro-rcp-migration-toolkit' ); ?></p>
 			<?php
 			return;
 		}
@@ -98,7 +98,7 @@ class PMProRCPMT_Migration_Step_Users extends PMProRCPMT_Migration_Step {
 		$pmpro_has_membership_data = ! empty( $wpdb->get_var( "SELECT COUNT(id) FROM $wpdb->pmpro_memberships_users LIMIT 1" ) );
 		if ( $pmpro_has_membership_data ) {
 			?>
-			<div class="notice notice-warning inline"><p><?php esc_html_e( 'Warning: Existing membership data was found in Paid Memberships Pro. Migrating members from Restrict Content Pro may change existing memberships for the same users. Please make sure you have a backup of your database before proceeding.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></p></div>
+			<div class="notice notice-warning inline"><p><?php esc_html_e( 'Warning: Existing membership data was found in Paid Memberships Pro. Migrating members from Restrict Content Pro may change existing memberships for the same users. Please make sure you have a backup of your database before proceeding.', 'pmpro-rcp-migration-toolkit' ); ?></p></div>
 			<?php
 		}
 		?>
@@ -106,7 +106,7 @@ class PMProRCPMT_Migration_Step_Users extends PMProRCPMT_Migration_Step {
 			<?php
 			printf(
 				/* translators: 1: number of customers, 2: number of payments */
-				esc_html__( 'Found %1$d RCP customers and %2$d payments.', 'pmpro-restrict-content-pro-migration-toolkit' ),
+				esc_html__( 'Found %1$d RCP customers and %2$d payments.', 'pmpro-rcp-migration-toolkit' ),
 				$customer_count,
 				$payment_count
 			);
@@ -115,8 +115,8 @@ class PMProRCPMT_Migration_Step_Users extends PMProRCPMT_Migration_Step {
 		<table class="widefat striped" style="max-width: 600px;">
 			<thead>
 				<tr>
-					<th><?php esc_html_e( 'RCP Membership Status', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></th>
-					<th><?php esc_html_e( 'Memberships', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></th>
+					<th><?php esc_html_e( 'RCP Membership Status', 'pmpro-rcp-migration-toolkit' ); ?></th>
+					<th><?php esc_html_e( 'Memberships', 'pmpro-rcp-migration-toolkit' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -129,44 +129,44 @@ class PMProRCPMT_Migration_Step_Users extends PMProRCPMT_Migration_Step {
 			</tbody>
 		</table>
 
-		<h4><?php esc_html_e( 'What Will Be Migrated', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></h4>
+		<h4><?php esc_html_e( 'What Will Be Migrated', 'pmpro-rcp-migration-toolkit' ); ?></h4>
 		<ul>
-			<li><?php esc_html_e( 'Active and cancelled-but-not-yet-expired RCP memberships become active PMPro memberships', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
-			<li><?php esc_html_e( 'Lifetime memberships are migrated as non-expiring memberships', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
-			<li><?php esc_html_e( 'Expired memberships are added to each member\'s history with an "expired" status (no expiration emails are sent)', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
-			<li><?php esc_html_e( 'Membership start dates, end dates, and billing amounts', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
-			<li><?php esc_html_e( 'RCP payments become PMPro orders (abandoned payments are skipped)', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
-			<li><?php esc_html_e( 'Active Stripe and PayPal subscriptions are linked to PMPro using their existing gateway subscription IDs, so members keep paying without re-entering a card (choose below)', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
+			<li><?php esc_html_e( 'Active and cancelled-but-not-yet-expired RCP memberships become active PMPro memberships', 'pmpro-rcp-migration-toolkit' ); ?></li>
+			<li><?php esc_html_e( 'Lifetime memberships are migrated as non-expiring memberships', 'pmpro-rcp-migration-toolkit' ); ?></li>
+			<li><?php esc_html_e( 'Expired memberships are added to each member\'s history with an "expired" status (no expiration emails are sent)', 'pmpro-rcp-migration-toolkit' ); ?></li>
+			<li><?php esc_html_e( 'Membership start dates, end dates, and billing amounts', 'pmpro-rcp-migration-toolkit' ); ?></li>
+			<li><?php esc_html_e( 'RCP payments become PMPro orders (abandoned payments are skipped)', 'pmpro-rcp-migration-toolkit' ); ?></li>
+			<li><?php esc_html_e( 'Active Stripe and PayPal subscriptions are linked to PMPro using their existing gateway subscription IDs, so members keep paying without re-entering a card (choose below)', 'pmpro-rcp-migration-toolkit' ); ?></li>
 		</ul>
 
-		<h4><?php esc_html_e( 'Not Migrated', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></h4>
+		<h4><?php esc_html_e( 'Not Migrated', 'pmpro-rcp-migration-toolkit' ); ?></h4>
 		<ul>
 			<li>
-				<strong><?php esc_html_e( 'Braintree, 2Checkout, Authorize.net, and Other Gateway Subscriptions:', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
-				<?php esc_html_e( 'These members keep access until their current RCP expiration date and will need to check out again to renew. Cancel these subscriptions in your payment gateway so members are not billed twice.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?>
+				<strong><?php esc_html_e( 'Braintree, 2Checkout, Authorize.net, and Other Gateway Subscriptions:', 'pmpro-rcp-migration-toolkit' ); ?></strong>
+				<?php esc_html_e( 'These members keep access until their current RCP expiration date and will need to check out again to renew. Cancel these subscriptions in your payment gateway so members are not billed twice.', 'pmpro-rcp-migration-toolkit' ); ?>
 			</li>
 			<li>
-				<strong><?php esc_html_e( 'Pending Memberships:', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
-				<?php esc_html_e( 'Memberships that never completed checkout are skipped.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?>
+				<strong><?php esc_html_e( 'Pending Memberships:', 'pmpro-rcp-migration-toolkit' ); ?></strong>
+				<?php esc_html_e( 'Memberships that never completed checkout are skipped.', 'pmpro-rcp-migration-toolkit' ); ?>
 			</li>
 			<li>
-				<strong><?php esc_html_e( 'Disabled Memberships:', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
-				<?php esc_html_e( 'Memberships an admin disabled in RCP are skipped.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?>
+				<strong><?php esc_html_e( 'Disabled Memberships:', 'pmpro-rcp-migration-toolkit' ); ?></strong>
+				<?php esc_html_e( 'Memberships an admin disabled in RCP are skipped.', 'pmpro-rcp-migration-toolkit' ); ?>
 			</li>
 			<li>
-				<strong><?php esc_html_e( 'Customer and Membership Notes, Login IPs, and Email Verification Status', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
+				<strong><?php esc_html_e( 'Customer and Membership Notes, Login IPs, and Email Verification Status', 'pmpro-rcp-migration-toolkit' ); ?></strong>
 			</li>
 			<li>
-				<strong><?php esc_html_e( 'Payment Tax and Discount Details:', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
-				<?php esc_html_e( 'Orders keep the payment total and subtotal. Discount code usage and RCP account credits are not carried over.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?>
+				<strong><?php esc_html_e( 'Payment Tax and Discount Details:', 'pmpro-rcp-migration-toolkit' ); ?></strong>
+				<?php esc_html_e( 'Orders keep the payment total and subtotal. Discount code usage and RCP account credits are not carried over.', 'pmpro-rcp-migration-toolkit' ); ?>
 			</li>
 		</ul>
 
-		<h4><?php esc_html_e( 'Active Gateway Subscriptions', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></h4>
+		<h4><?php esc_html_e( 'Active Gateway Subscriptions', 'pmpro-rcp-migration-toolkit' ); ?></h4>
 		<?php
 		if ( empty( $subscription_counts ) ) {
 			?>
-			<p><?php esc_html_e( 'No active, auto-renewing gateway subscriptions were found.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></p>
+			<p><?php esc_html_e( 'No active, auto-renewing gateway subscriptions were found.', 'pmpro-rcp-migration-toolkit' ); ?></p>
 			<?php
 		} else {
 			$family_counts = array(
@@ -186,7 +186,7 @@ class PMProRCPMT_Migration_Step_Users extends PMProRCPMT_Migration_Step {
 						<?php
 						echo esc_html( pmprorcpmt_get_gateway_label( $gateway ) . ': ' . number_format_i18n( $count ) );
 						if ( empty( $family ) ) {
-							echo ' &mdash; <em>' . esc_html__( 'cannot be linked, see "Not Migrated" above', 'pmpro-restrict-content-pro-migration-toolkit' ) . '</em>';
+							echo ' &mdash; <em>' . esc_html__( 'cannot be linked, see "Not Migrated" above', 'pmpro-rcp-migration-toolkit' ) . '</em>';
 						}
 						?>
 					</li>
@@ -200,7 +200,7 @@ class PMProRCPMT_Migration_Step_Users extends PMProRCPMT_Migration_Step {
 				<p>
 					<label for="pmprorcpmt_migrate_stripe">
 						<input type="checkbox" name="pmprorcpmt_migrate_gateways[]" id="pmprorcpmt_migrate_stripe" value="stripe" checked="checked" />
-						<?php printf( esc_html( _n( 'Link %d active Stripe subscription to PMPro', 'Link %d active Stripe subscriptions to PMPro', (int) $family_counts['stripe'], 'pmpro-restrict-content-pro-migration-toolkit' ) ), (int) $family_counts['stripe'] ); ?>
+						<?php printf( esc_html( _n( 'Link %d active Stripe subscription to PMPro', 'Link %d active Stripe subscriptions to PMPro', (int) $family_counts['stripe'], 'pmpro-rcp-migration-toolkit' ) ), (int) $family_counts['stripe'] ); ?>
 					</label>
 				</p>
 				<?php
@@ -210,10 +210,10 @@ class PMProRCPMT_Migration_Step_Users extends PMProRCPMT_Migration_Step {
 				<p>
 					<label for="pmprorcpmt_migrate_paypal">
 						<input type="checkbox" name="pmprorcpmt_migrate_gateways[]" id="pmprorcpmt_migrate_paypal" value="paypal" checked="checked" />
-						<?php printf( esc_html( _n( 'Link %d active PayPal subscription to PMPro', 'Link %d active PayPal subscriptions to PMPro', (int) $family_counts['paypal'], 'pmpro-restrict-content-pro-migration-toolkit' ) ), (int) $family_counts['paypal'] ); ?>
+						<?php printf( esc_html( _n( 'Link %d active PayPal subscription to PMPro', 'Link %d active PayPal subscriptions to PMPro', (int) $family_counts['paypal'], 'pmpro-rcp-migration-toolkit' ) ), (int) $family_counts['paypal'] ); ?>
 					</label>
 					<br />
-					<span class="description"><?php esc_html_e( 'After you deactivate RCP, PayPal notifications sent to RCP\'s old listener URL are forwarded to PMPro. Enter your PayPal API credentials in Memberships > Settings > Payment Gateway so PMPro can cancel these subscriptions.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></span>
+					<span class="description"><?php esc_html_e( 'After you deactivate RCP, PayPal notifications sent to RCP\'s old listener URL are forwarded to PMPro. Enter your PayPal API credentials in Memberships > Settings > Payment Gateway so PMPro can cancel these subscriptions.', 'pmpro-rcp-migration-toolkit' ); ?></span>
 				</p>
 				<?php
 			}
@@ -230,14 +230,14 @@ class PMProRCPMT_Migration_Step_Users extends PMProRCPMT_Migration_Step {
 				}
 				?>
 				<div id="pmprorcpmt_stripe_keys">
-					<p><?php esc_html_e( 'Stripe subscriptions can only be managed from the same Stripe account RCP used. Confirm the API keys for that account below. Leave both keys blank if you have already connected that Stripe account in PMPro\'s payment settings.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></p>
+					<p><?php esc_html_e( 'Stripe subscriptions can only be managed from the same Stripe account RCP used. Confirm the API keys for that account below. Leave both keys blank if you have already connected that Stripe account in PMPro\'s payment settings.', 'pmpro-rcp-migration-toolkit' ); ?></p>
 					<table class="form-table">
 						<tr>
-							<th scope="row"><label for="pmpro_stripe_publishablekey"><?php esc_html_e( 'Stripe Publishable Key', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></label></th>
+							<th scope="row"><label for="pmpro_stripe_publishablekey"><?php esc_html_e( 'Stripe Publishable Key', 'pmpro-rcp-migration-toolkit' ); ?></label></th>
 							<td><input type="text" class="regular-text" name="pmpro_stripe_publishablekey" id="pmpro_stripe_publishablekey" value="<?php echo esc_attr( $publishable ); ?>" /></td>
 						</tr>
 						<tr>
-							<th scope="row"><label for="pmpro_stripe_secretkey"><?php esc_html_e( 'Stripe Secret Key', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></label></th>
+							<th scope="row"><label for="pmpro_stripe_secretkey"><?php esc_html_e( 'Stripe Secret Key', 'pmpro-rcp-migration-toolkit' ); ?></label></th>
 							<td><input type="password" class="regular-text" name="pmpro_stripe_secretkey" id="pmpro_stripe_secretkey" value="<?php echo esc_attr( $secret ); ?>" autocomplete="off" /></td>
 						</tr>
 					</table>
@@ -258,24 +258,24 @@ class PMProRCPMT_Migration_Step_Users extends PMProRCPMT_Migration_Step {
 			$current_environment = isset( $rcp_settings['sandbox'] ) ? 'sandbox' : 'live';
 			?>
 			<p>
-				<label for="pmpro_gateway_environment"><?php esc_html_e( 'Gateway Environment:', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></label>
+				<label for="pmpro_gateway_environment"><?php esc_html_e( 'Gateway Environment:', 'pmpro-rcp-migration-toolkit' ); ?></label>
 				<select name="pmpro_gateway_environment" id="pmpro_gateway_environment">
-					<option value="live" <?php selected( $current_environment, 'live' ); ?>><?php esc_html_e( 'Live/Production', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></option>
-					<option value="sandbox" <?php selected( $current_environment, 'sandbox' ); ?>><?php esc_html_e( 'Sandbox/Testing', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></option>
+					<option value="live" <?php selected( $current_environment, 'live' ); ?>><?php esc_html_e( 'Live/Production', 'pmpro-rcp-migration-toolkit' ); ?></option>
+					<option value="sandbox" <?php selected( $current_environment, 'sandbox' ); ?>><?php esc_html_e( 'Sandbox/Testing', 'pmpro-rcp-migration-toolkit' ); ?></option>
 				</select>
-				<span class="description"><?php esc_html_e( 'Defaults to RCP\'s sandbox mode setting.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></span>
+				<span class="description"><?php esc_html_e( 'Defaults to RCP\'s sandbox mode setting.', 'pmpro-rcp-migration-toolkit' ); ?></span>
 			</p>
 			<?php
 		}
 		?>
 
-		<h4><?php esc_html_e( 'Important Notes', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></h4>
+		<h4><?php esc_html_e( 'Important Notes', 'pmpro-rcp-migration-toolkit' ); ?></h4>
 		<ul>
-			<li><?php esc_html_e( 'The migration runs in the background using Action Scheduler. Large sites may take some time to complete.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
-			<li><?php esc_html_e( 'Disconnect your RCP payment gateway or put the site in maintenance mode first so no new RCP signups or renewals happen during the migration.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
+			<li><?php esc_html_e( 'The migration runs in the background using Action Scheduler. Large sites may take some time to complete.', 'pmpro-rcp-migration-toolkit' ); ?></li>
+			<li><?php esc_html_e( 'Disconnect your RCP payment gateway or put the site in maintenance mode first so no new RCP signups or renewals happen during the migration.', 'pmpro-rcp-migration-toolkit' ); ?></li>
 		</ul>
 
-		<button class="button button-primary" type="submit"><?php esc_html_e( 'Queue Member Migrations', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></button>
+		<button class="button button-primary" type="submit"><?php esc_html_e( 'Queue Member Migrations', 'pmpro-rcp-migration-toolkit' ); ?></button>
 		<?php
 	}
 
@@ -309,19 +309,19 @@ class PMProRCPMT_Migration_Step_Users extends PMProRCPMT_Migration_Step {
 			<?php
 			printf(
 				/* translators: %d: number of members */
-				esc_html__( 'Migrated %d RCP customers.', 'pmpro-restrict-content-pro-migration-toolkit' ),
+				esc_html__( 'Migrated %d RCP customers.', 'pmpro-rcp-migration-toolkit' ),
 				count( $rows )
 			);
 			?>
-			<a href="<?php echo esc_url( admin_url( 'admin.php?page=pmpro-memberslist' ) ); ?>"><?php esc_html_e( 'View Members', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></a>
-			| <a href="<?php echo esc_url( admin_url( 'admin.php?page=pmpro-subscriptions' ) ); ?>"><?php esc_html_e( 'View Subscriptions', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></a>
-			| <a href="<?php echo esc_url( admin_url( 'admin.php?page=pmpro-orders' ) ); ?>"><?php esc_html_e( 'View Orders', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></a>
+			<a href="<?php echo esc_url( admin_url( 'admin.php?page=pmpro-memberslist' ) ); ?>"><?php esc_html_e( 'View Members', 'pmpro-rcp-migration-toolkit' ); ?></a>
+			| <a href="<?php echo esc_url( admin_url( 'admin.php?page=pmpro-subscriptions' ) ); ?>"><?php esc_html_e( 'View Subscriptions', 'pmpro-rcp-migration-toolkit' ); ?></a>
+			| <a href="<?php echo esc_url( admin_url( 'admin.php?page=pmpro-orders' ) ); ?>"><?php esc_html_e( 'View Orders', 'pmpro-rcp-migration-toolkit' ); ?></a>
 		</p>
 		<table class="widefat striped" style="max-width: 600px;">
 			<thead>
 				<tr>
-					<th><?php esc_html_e( 'Result', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></th>
-					<th><?php esc_html_e( 'RCP Memberships', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></th>
+					<th><?php esc_html_e( 'Result', 'pmpro-rcp-migration-toolkit' ); ?></th>
+					<th><?php esc_html_e( 'RCP Memberships', 'pmpro-rcp-migration-toolkit' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -334,11 +334,11 @@ class PMProRCPMT_Migration_Step_Users extends PMProRCPMT_Migration_Step {
 			</tbody>
 		</table>
 
-		<h4><?php esc_html_e( 'Not Migrated', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></h4>
+		<h4><?php esc_html_e( 'Not Migrated', 'pmpro-rcp-migration-toolkit' ); ?></h4>
 		<?php
 		if ( empty( $skipped ) ) {
 			?>
-			<p><?php esc_html_e( 'Everything was migrated.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></p>
+			<p><?php esc_html_e( 'Everything was migrated.', 'pmpro-rcp-migration-toolkit' ); ?></p>
 			<?php
 			return;
 		}
@@ -348,10 +348,10 @@ class PMProRCPMT_Migration_Step_Users extends PMProRCPMT_Migration_Step {
 		<table class="widefat striped" style="max-width: 900px;">
 			<thead>
 				<tr>
-					<th><?php esc_html_e( 'Member', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></th>
-					<th><?php esc_html_e( 'RCP Level', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></th>
-					<th><?php esc_html_e( 'Gateway', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></th>
-					<th><?php esc_html_e( 'Why', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></th>
+					<th><?php esc_html_e( 'Member', 'pmpro-rcp-migration-toolkit' ); ?></th>
+					<th><?php esc_html_e( 'RCP Level', 'pmpro-rcp-migration-toolkit' ); ?></th>
+					<th><?php esc_html_e( 'Gateway', 'pmpro-rcp-migration-toolkit' ); ?></th>
+					<th><?php esc_html_e( 'Why', 'pmpro-rcp-migration-toolkit' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -372,7 +372,7 @@ class PMProRCPMT_Migration_Step_Users extends PMProRCPMT_Migration_Step {
 		</table>
 		<?php
 		if ( count( $skipped ) > 100 ) {
-			echo '<p>' . esc_html( sprintf( __( 'Showing 100 of %d items.', 'pmpro-restrict-content-pro-migration-toolkit' ), count( $skipped ) ) ) . '</p>';
+			echo '<p>' . esc_html( sprintf( __( 'Showing 100 of %d items.', 'pmpro-rcp-migration-toolkit' ), count( $skipped ) ) ) . '</p>';
 		}
 	}
 
@@ -383,16 +383,16 @@ class PMProRCPMT_Migration_Step_Users extends PMProRCPMT_Migration_Step {
 	 */
 	static public function get_outcome_labels() {
 		return array(
-			'linked_subscription'      => __( 'Active, gateway subscription linked (keeps billing)', 'pmpro-restrict-content-pro-migration-toolkit' ),
-			'lifetime'                 => __( 'Active, lifetime (never expires)', 'pmpro-restrict-content-pro-migration-toolkit' ),
-			'active_until_expiration'  => __( 'Active until the RCP expiration date', 'pmpro-restrict-content-pro-migration-toolkit' ),
-			'expired'                  => __( 'Expired (added to membership history)', 'pmpro-restrict-content-pro-migration-toolkit' ),
-			'unlinked_subscription'    => __( 'Recurring subscription not linked: access ends at the RCP expiration date. Cancel it at the gateway.', 'pmpro-restrict-content-pro-migration-toolkit' ),
-			'subscription_link_failed' => __( 'Subscription could not be linked (it may already exist in PMPro)', 'pmpro-restrict-content-pro-migration-toolkit' ),
-			'skipped_pending'          => __( 'Skipped: pending, never completed checkout', 'pmpro-restrict-content-pro-migration-toolkit' ),
-			'skipped_disabled'         => __( 'Skipped: disabled in RCP', 'pmpro-restrict-content-pro-migration-toolkit' ),
-			'skipped_unmapped_level'   => __( 'Skipped: RCP level is not mapped to a PMPro level', 'pmpro-restrict-content-pro-migration-toolkit' ),
-			'skipped_duplicate'        => __( 'Merged: older membership for the same level', 'pmpro-restrict-content-pro-migration-toolkit' ),
+			'linked_subscription'      => __( 'Active, gateway subscription linked (keeps billing)', 'pmpro-rcp-migration-toolkit' ),
+			'lifetime'                 => __( 'Active, lifetime (never expires)', 'pmpro-rcp-migration-toolkit' ),
+			'active_until_expiration'  => __( 'Active until the RCP expiration date', 'pmpro-rcp-migration-toolkit' ),
+			'expired'                  => __( 'Expired (added to membership history)', 'pmpro-rcp-migration-toolkit' ),
+			'unlinked_subscription'    => __( 'Recurring subscription not linked: access ends at the RCP expiration date. Cancel it at the gateway.', 'pmpro-rcp-migration-toolkit' ),
+			'subscription_link_failed' => __( 'Subscription could not be linked (it may already exist in PMPro)', 'pmpro-rcp-migration-toolkit' ),
+			'skipped_pending'          => __( 'Skipped: pending, never completed checkout', 'pmpro-rcp-migration-toolkit' ),
+			'skipped_disabled'         => __( 'Skipped: disabled in RCP', 'pmpro-rcp-migration-toolkit' ),
+			'skipped_unmapped_level'   => __( 'Skipped: RCP level is not mapped to a PMPro level', 'pmpro-rcp-migration-toolkit' ),
+			'skipped_duplicate'        => __( 'Merged: older membership for the same level', 'pmpro-rcp-migration-toolkit' ),
 		);
 	}
 
@@ -432,7 +432,7 @@ class PMProRCPMT_Migration_Step_Users extends PMProRCPMT_Migration_Step {
 						$stripe = new PMProGateway_stripe();
 						$stripe->update_webhook_events();
 					} catch ( \Throwable $e ) {
-						echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html__( 'The Stripe webhook could not be set up automatically. Please check Memberships > Settings > Payment Gateway.', 'pmpro-restrict-content-pro-migration-toolkit' ) . '</p></div>';
+						echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html__( 'The Stripe webhook could not be set up automatically. Please check Memberships > Settings > Payment Gateway.', 'pmpro-rcp-migration-toolkit' ) . '</p></div>';
 					}
 				}
 			}
@@ -449,6 +449,6 @@ class PMProRCPMT_Migration_Step_Users extends PMProRCPMT_Migration_Step {
 		);
 		update_option( 'pmprorcpmt_users_queued', time(), false );
 
-		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Member migrations have been queued and will run in the background.', 'pmpro-restrict-content-pro-migration-toolkit' ) . '</p></div>';
+		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Member migrations have been queued and will run in the background.', 'pmpro-rcp-migration-toolkit' ) . '</p></div>';
 	}
 }

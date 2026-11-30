@@ -15,7 +15,7 @@ class PMProRCPMT_Migration_Step_License extends PMProRCPMT_Migration_Step {
 	 * @return string The step name.
 	 */
 	static public function get_step_name() {
-		return esc_html__( 'Activate License Key', 'pmpro-restrict-content-pro-migration-toolkit' );
+		return esc_html__( 'Activate License Key', 'pmpro-rcp-migration-toolkit' );
 	}
 
 	/**
@@ -41,19 +41,19 @@ class PMProRCPMT_Migration_Step_License extends PMProRCPMT_Migration_Step {
 	 */
 	static public function display_step_body() {
 		?>
-		<p><?php esc_html_e( 'To install premium Add Ons and receive support for the Restrict Content Pro Migration Toolkit, please enter your Paid Memberships Pro license key below.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></p>
+		<p><?php esc_html_e( 'To install premium Add Ons and receive support for the Restrict Content Pro Migration Toolkit, please enter your Paid Memberships Pro license key below.', 'pmpro-rcp-migration-toolkit' ); ?></p>
 
-		<h4><?php esc_html_e( 'About This Step', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></h4>
-		<p><?php esc_html_e( 'This is not a data migration step. Activating your PMPro license allows you to:', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></p>
+		<h4><?php esc_html_e( 'About This Step', 'pmpro-rcp-migration-toolkit' ); ?></h4>
+		<p><?php esc_html_e( 'This is not a data migration step. Activating your PMPro license allows you to:', 'pmpro-rcp-migration-toolkit' ); ?></p>
 		<ul>
-			<li><?php esc_html_e( 'Install premium PMPro Add Ons that may replace Restrict Content Pro features not covered by this migration', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
-			<li><?php esc_html_e( 'Receive priority support during and after your migration', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
-			<li><?php esc_html_e( 'Access automatic updates for all premium Add Ons', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
+			<li><?php esc_html_e( 'Install premium PMPro Add Ons that may replace Restrict Content Pro features not covered by this migration', 'pmpro-rcp-migration-toolkit' ); ?></li>
+			<li><?php esc_html_e( 'Receive priority support during and after your migration', 'pmpro-rcp-migration-toolkit' ); ?></li>
+			<li><?php esc_html_e( 'Access automatic updates for all premium Add Ons', 'pmpro-rcp-migration-toolkit' ); ?></li>
 		</ul>
-		<p><?php esc_html_e( 'If you do not have a license key, you can skip this step and continue with the migration.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></p>
+		<p><?php esc_html_e( 'If you do not have a license key, you can skip this step and continue with the migration.', 'pmpro-rcp-migration-toolkit' ); ?></p>
 
 		<input type="text" name="pmprorcpmt_license_key" value="<?php echo esc_attr( get_option( 'pmpro_license_key', '' ) ); ?>" class="pmpro-wizard__field-block" />
-		<button class="button button-primary" type="submit"><?php esc_html_e( 'Activate License', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></button>
+		<button class="button button-primary" type="submit"><?php esc_html_e( 'Activate License', 'pmpro-rcp-migration-toolkit' ); ?></button>
 		<?php
 	}
 
@@ -75,9 +75,9 @@ class PMProRCPMT_Migration_Step_License extends PMProRCPMT_Migration_Step {
 
 		// Set a message based on whether the license key is valid.
 		if ( $license_valid ) {
-			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'License key activated successfully.', 'pmpro-restrict-content-pro-migration-toolkit' ) . '</p></div>';
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'License key activated successfully.', 'pmpro-rcp-migration-toolkit' ) . '</p></div>';
 		} else {
-			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'Invalid license key. Please try again.', 'pmpro-restrict-content-pro-migration-toolkit' ) . '</p></div>';
+			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'Invalid license key. Please try again.', 'pmpro-rcp-migration-toolkit' ) . '</p></div>';
 		}
 	}
 }
