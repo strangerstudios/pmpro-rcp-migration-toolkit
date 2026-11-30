@@ -263,14 +263,7 @@ function pmprorcpmt_get_pmpro_levels_for_restriction( $membership_levels, $acces
 		$rcp_ids   = array_keys( $rcp_levels );
 	} elseif ( is_array( $membership_levels ) && ! empty( $membership_levels ) ) {
 		$rcp_ids = array_map( 'intval', $membership_levels );
-	} elseif ( ! empty( $access_level ) ) {
-		// RCP grants access to members whose level has an access level at or above the one required.
-		foreach ( $rcp_levels as $rcp_level_id => $rcp_level ) {
-			if ( (int) $rcp_level->level >= (int) $access_level ) {
-				$rcp_ids[] = $rcp_level_id;
-			}
-		}
-	} elseif ( $paid_only ) {
+	} elseif ( ! empty( $access_level ) || $paid_only ) {
 		$rcp_ids = array_keys( $rcp_levels );
 	}
 
@@ -279,12 +272,53 @@ function pmprorcpmt_get_pmpro_levels_for_restriction( $membership_levels, $acces
 		if ( $paid_only && ( empty( $rcp_levels[ $rcp_id ] ) || (float) $rcp_levels[ $rcp_id ]->price <= 0 ) ) {
 			continue;
 		}
+		// RCP requires the access level in addition to any level rule: the member's level must be at or above it.
+		if ( ! empty( $access_level ) && ( empty( $rcp_levels[ $rcp_id ] ) || (int) $rcp_levels[ $rcp_id ]->level < (int) $access_level ) ) {
+			continue;
+		}
 		if ( ! empty( $level_map[ $rcp_id ] ) ) {
 			$pmpro_ids[] = (int) $level_map[ $rcp_id ];
 		}
 	}
 
 	return array_values( array_unique( $pmpro_ids ) );
+}
+
+/**
+ * Get the taxonomies whose terms PMPro can restrict.
+ *
+ * @since 0.1
+ *
+ * @return array Taxonomy names.
+ */
+function pmprorcpmt_get_restrictable_taxonomies() {
+	// PMPro 3.8.1+ restricts tags and filterable taxonomies; older versions restrict categories only.
+	return function_exists( 'pmpro_get_restrictable_taxonomies' ) ? (array) pmpro_get_restrictable_taxonomies() : array( 'category' );
+}
+
+/**
+ * Get the PMPro level IDs that a post's restricted terms (categories, tags) grant access to.
+ *
+ * @since 0.1
+ *
+ * @param int $post_id The post ID.
+ * @return array PMPro level IDs.
+ */
+function pmprorcpmt_get_post_term_level_ids( $post_id ) {
+	global $wpdb;
+
+	$taxonomies = array_intersect( pmprorcpmt_get_restrictable_taxonomies(), get_object_taxonomies( get_post_type( $post_id ) ) );
+	if ( empty( $taxonomies ) ) {
+		return array();
+	}
+
+	$term_ids = wp_get_object_terms( $post_id, array_values( $taxonomies ), array( 'fields' => 'ids' ) );
+	if ( empty( $term_ids ) || is_wp_error( $term_ids ) ) {
+		return array();
+	}
+
+	$term_ids = implode( ',', array_map( 'intval', $term_ids ) );
+	return array_map( 'intval', $wpdb->get_col( "SELECT DISTINCT membership_id FROM {$wpdb->pmpro_memberships_categories} WHERE category_id IN ( $term_ids )" ) );
 }
 
 /**

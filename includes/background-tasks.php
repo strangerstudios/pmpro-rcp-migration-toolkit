@@ -496,6 +496,10 @@ function pmprorcpmt_migrate_post_restrictions( $post_ids ) {
 				if ( $has_role_rule ) {
 					$notes[] = 'role';
 				}
+				// RCP ignores term restrictions on posts with their own restriction; PMPro grants access through either.
+				if ( array_diff( pmprorcpmt_get_post_term_level_ids( $post_id ), $pmpro_level_ids ) ) {
+					$notes[] = 'term_widens';
+				}
 			} elseif ( empty( $membership_levels ) && empty( $access_level ) && ! $is_paid ) {
 				// Role-only restrictions have no PMPro level equivalent.
 				$outcome = 'skipped_role_only';
@@ -517,10 +521,9 @@ function pmprorcpmt_migrate_post_restrictions( $post_ids ) {
 add_action( 'pmprorcpmt_migrate_post_restrictions', 'pmprorcpmt_migrate_post_restrictions', 10, 1 );
 
 /**
- * Migrate RCP category restrictions to PMPro category restrictions.
+ * Migrate RCP term restrictions to PMPro term restrictions.
  *
- * PMPro core restricts posts by category only, so restrictions on tags and
- * other taxonomies are recorded as not migrated.
+ * Restrictions on taxonomies PMPro can't restrict are recorded as not migrated.
  *
  * @since 0.1
  */
@@ -555,7 +558,7 @@ function pmprorcpmt_migrate_term_restrictions() {
 		$access_level      = ( ! empty( $restrictions['access_level'] ) && 'none' !== strtolower( (string) $restrictions['access_level'] ) ) ? (int) $restrictions['access_level'] : 0;
 		$paid_only         = ! empty( $restrictions['paid_only'] );
 
-		if ( 'category' !== $term->taxonomy ) {
+		if ( ! in_array( $term->taxonomy, pmprorcpmt_get_restrictable_taxonomies(), true ) ) {
 			$outcome = 'skipped_taxonomy';
 		} else {
 			$pmpro_level_ids = pmprorcpmt_get_pmpro_levels_for_restriction( $membership_levels, $access_level, $paid_only );
