@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T03:23:18+00:00\n"
+"POT-Creation-Date: 2026-12-01T04:33:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: pmpro-rcp-migration-toolkit\n"
@@ -83,7 +83,7 @@ msgid "Category and tag restrictions (tags require PMPro 3.8.1 or later)"
 msgstr ""
 
 #: classes/class-pmprorcpmt-migration-step-content-restrictions.php:91
-msgid "Post type restrictions for Posts and Pages (applied to every published post or page)"
+msgid "Post type restrictions for Posts and Pages (applied to every post or page, including drafts and scheduled posts)"
 msgstr ""
 
 #: classes/class-pmprorcpmt-migration-step-content-restrictions.php:92
@@ -131,11 +131,11 @@ msgid "PMPro restricts categories and tags. Restrictions on other taxonomies are
 msgstr ""
 
 #: classes/class-pmprorcpmt-migration-step-content-restrictions.php:116
-msgid "Posts With Their Own Restriction in a Restricted Category or Tag:"
+msgid "Content With Several Restrictions and None of Its Own:"
 msgstr ""
 
 #: classes/class-pmprorcpmt-migration-step-content-restrictions.php:117
-msgid "RCP ignores category and tag restrictions on a post that has its own restriction. PMPro gives access to members of the post's levels or any of its categories' and tags' levels. Posts where this gives more levels access are listed after the migration."
+msgid "When a post has no restriction of its own but is in more than one restricted category or tag, or is in a restricted category or tag under a post type restriction, RCP requires members to pass every one of those restrictions. PMPro gives access to members of any of them. Review content like this after the migration."
 msgstr ""
 
 #: classes/class-pmprorcpmt-migration-step-content-restrictions.php:120
@@ -229,38 +229,34 @@ msgid "migrated"
 msgstr ""
 
 #: classes/class-pmprorcpmt-migration-step-content-restrictions.php:261
-msgid "RCP applies the post type restriction to this content instead of its own restriction, so only the post type restriction was migrated."
-msgstr ""
-
-#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:262
 msgid "Restricted by user role only. PMPro has no role restriction; restrict it to levels manually."
 msgstr ""
 
-#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:263
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:262
 msgid "Custom post type. Use the Custom Post Type Membership Access Add On."
 msgstr ""
 
-#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:264
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:263
 msgid "Taxonomy PMPro cannot restrict (PMPro restricts categories, and tags on PMPro 3.8.1 or later)."
 msgstr ""
 
-#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:265
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:264
 msgid "None of the required RCP levels are mapped to a PMPro level."
 msgstr ""
 
-#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:266
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:265
 msgid "Uses the RCP [restrict] shortcode. Replace it with the PMPro [membership] shortcode."
 msgstr ""
 
-#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:267
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:266
 msgid "Level restriction migrated, but the extra user role requirement was not."
 msgstr ""
 
-#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:268
-msgid "Level restriction migrated, but this post's restricted categories or tags give more levels access in PMPro than RCP allowed. Review its categories and tags."
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:267
+msgid "Migrated using the post type restriction, which RCP applies instead of this post's own restriction."
 msgstr ""
 
-#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:286
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:285
 msgid "Content restriction migrations have been queued and will run in the background."
 msgstr ""
 

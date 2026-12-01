@@ -14,7 +14,7 @@ For detailed installation steps, visit the [documentation](https://www.paidmembe
 
 1. Download the current development ZIP file directly: `https://github.com/strangerstudios/pmpro-rcp-migration-toolkit/archive/main.zip`
 
-**Please ensure that once installing this version of the plugin to remove `-dev` from the plugin's folder name.**
+**Please ensure that once installing this version of the plugin to remove `-main` from the plugin's folder name.**
 
 ## Bugs ##
 If you find an issue/bug, let us know by [creating a detailed GitHub issue](https://github.com/strangerstudios/pmpro-rcp-migration-toolkit/issues/new).
