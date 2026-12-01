@@ -478,15 +478,22 @@ function pmprorcpmt_migrate_post_restrictions( $post_ids ) {
 			$membership_levels = array( $membership_levels );
 		}
 
-		$notes = array();
+		$notes               = array();
+		$post_type_level_ids = pmprorcpmt_get_post_type_level_ids( $post->post_type );
 		if ( empty( $membership_levels ) && empty( $access_level ) && ! $is_paid && ! $has_role_rule ) {
 			// RCP treats this content as unrestricted, such as a leftover "All" role value.
 			$outcome = 'unrestricted';
 		} elseif ( ! in_array( $post->post_type, array( 'post', 'page' ), true ) ) {
 			$outcome = 'skipped_post_type';
-		} elseif ( pmprorcpmt_has_rcp_post_type_restriction( $post->post_type ) ) {
+		} elseif ( false !== $post_type_level_ids ) {
 			// RCP applies the post type restriction instead of the post's own restriction.
-			$outcome = 'skipped_post_type_rule';
+			if ( ! empty( $post_type_level_ids ) ) {
+				pmprorcpmt_restrict_post( $post_id, $post_type_level_ids );
+				$outcome = 'migrated';
+				$notes[] = 'post_type_rule';
+			} else {
+				$outcome = 'skipped_no_matching_levels';
+			}
 		} else {
 			$pmpro_level_ids = array();
 			if ( ! empty( $membership_levels ) || ! empty( $access_level ) || $is_paid ) {
@@ -498,10 +505,6 @@ function pmprorcpmt_migrate_post_restrictions( $post_ids ) {
 				$outcome = 'migrated';
 				if ( $has_role_rule ) {
 					$notes[] = 'role';
-				}
-				// RCP ignores term restrictions on posts with their own restriction; PMPro grants access through either.
-				if ( array_diff( pmprorcpmt_get_post_term_level_ids( $post_id ), pmprorcpmt_get_post_level_ids( $post_id ) ) ) {
-					$notes[] = 'term_widens';
 				}
 			} elseif ( empty( $membership_levels ) && empty( $access_level ) && ! $is_paid ) {
 				// Role-only restrictions have no PMPro level equivalent.
@@ -606,17 +609,12 @@ function pmprorcpmt_migrate_post_type_restrictions() {
 	}
 
 	foreach ( $restricted_post_types as $post_type => $restrictions ) {
-		$restrictions      = (array) $restrictions;
-		$membership_levels = ! empty( $restrictions['subscription_level'] ) ? $restrictions['subscription_level'] : false;
-		$access_level      = ! empty( $restrictions['access_level'] ) ? (int) $restrictions['access_level'] : 0;
-		$paid_only         = ! empty( $restrictions['is_paid'] );
-
 		if ( ! in_array( $post_type, array( 'post', 'page' ), true ) ) {
 			$results[ $post_type ] = 'skipped_post_type';
 			continue;
 		}
 
-		$pmpro_level_ids = pmprorcpmt_get_pmpro_levels_for_restriction( $membership_levels, $access_level, $paid_only && empty( $membership_levels ) && empty( $access_level ) );
+		$pmpro_level_ids = pmprorcpmt_get_post_type_level_ids( $post_type );
 		if ( empty( $pmpro_level_ids ) ) {
 			$results[ $post_type ] = 'skipped_no_matching_levels';
 			continue;
@@ -626,7 +624,7 @@ function pmprorcpmt_migrate_post_type_restrictions() {
 			$wpdb->query(
 				$wpdb->prepare(
 					"INSERT IGNORE INTO {$wpdb->pmpro_memberships_pages} (page_id, membership_id)
-					SELECT ID, %d FROM {$wpdb->posts} WHERE post_type = %s AND post_status = 'publish'",
+					SELECT ID, %d FROM {$wpdb->posts} WHERE post_type = %s AND post_status IN ( 'publish', 'future', 'draft', 'pending', 'private' )",
 					intval( $pmpro_level_id ),
 					$post_type
 				)
