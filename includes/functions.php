@@ -318,7 +318,34 @@ function pmprorcpmt_get_post_term_level_ids( $post_id ) {
 	}
 
 	$term_ids = implode( ',', array_map( 'intval', $term_ids ) );
-	return array_map( 'intval', $wpdb->get_col( "SELECT DISTINCT membership_id FROM {$wpdb->pmpro_memberships_categories} WHERE category_id IN ( $term_ids )" ) );
+	return array_map( 'intval', $wpdb->get_col( "SELECT DISTINCT mc.membership_id FROM {$wpdb->pmpro_memberships_categories} mc INNER JOIN {$wpdb->pmpro_membership_levels} ml ON ml.id = mc.membership_id WHERE mc.category_id IN ( $term_ids )" ) );
+}
+
+/**
+ * Get the PMPro level IDs that a post is restricted to directly, including post type restrictions.
+ *
+ * @since 0.1
+ *
+ * @param int $post_id The post ID.
+ * @return array
+ */
+function pmprorcpmt_get_post_level_ids( $post_id ) {
+	global $wpdb;
+
+	return array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT mp.membership_id FROM {$wpdb->pmpro_memberships_pages} mp INNER JOIN {$wpdb->pmpro_membership_levels} ml ON ml.id = mp.membership_id WHERE mp.page_id = %d", intval( $post_id ) ) ) );
+}
+
+/**
+ * Check whether RCP has a post type restriction for a post type. RCP ignores a post's own restriction when one exists.
+ *
+ * @since 0.1
+ *
+ * @param string $post_type The post type.
+ * @return bool
+ */
+function pmprorcpmt_has_rcp_post_type_restriction( $post_type ) {
+	$restricted_post_types = get_option( 'rcp_restricted_post_types', array() );
+	return is_array( $restricted_post_types ) && ! empty( $restricted_post_types[ $post_type ] );
 }
 
 /**
