@@ -263,14 +263,7 @@ function pmprorcpmt_get_pmpro_levels_for_restriction( $membership_levels, $acces
 		$rcp_ids   = array_keys( $rcp_levels );
 	} elseif ( is_array( $membership_levels ) && ! empty( $membership_levels ) ) {
 		$rcp_ids = array_map( 'intval', $membership_levels );
-	} elseif ( ! empty( $access_level ) ) {
-		// RCP grants access to members whose level has an access level at or above the one required.
-		foreach ( $rcp_levels as $rcp_level_id => $rcp_level ) {
-			if ( (int) $rcp_level->level >= (int) $access_level ) {
-				$rcp_ids[] = $rcp_level_id;
-			}
-		}
-	} elseif ( $paid_only ) {
+	} elseif ( ! empty( $access_level ) || $paid_only ) {
 		$rcp_ids = array_keys( $rcp_levels );
 	}
 
@@ -279,12 +272,50 @@ function pmprorcpmt_get_pmpro_levels_for_restriction( $membership_levels, $acces
 		if ( $paid_only && ( empty( $rcp_levels[ $rcp_id ] ) || (float) $rcp_levels[ $rcp_id ]->price <= 0 ) ) {
 			continue;
 		}
+		// RCP requires the access level in addition to any level rule: the member's level must be at or above it.
+		if ( ! empty( $access_level ) && ( empty( $rcp_levels[ $rcp_id ] ) || (int) $rcp_levels[ $rcp_id ]->level < (int) $access_level ) ) {
+			continue;
+		}
 		if ( ! empty( $level_map[ $rcp_id ] ) ) {
 			$pmpro_ids[] = (int) $level_map[ $rcp_id ];
 		}
 	}
 
 	return array_values( array_unique( $pmpro_ids ) );
+}
+
+/**
+ * Get the taxonomies whose terms PMPro can restrict.
+ *
+ * @since 0.1
+ *
+ * @return array Taxonomy names.
+ */
+function pmprorcpmt_get_restrictable_taxonomies() {
+	// PMPro 3.8.1+ restricts tags and filterable taxonomies; older versions restrict categories only.
+	return function_exists( 'pmpro_get_restrictable_taxonomies' ) ? (array) pmpro_get_restrictable_taxonomies() : array( 'category' );
+}
+
+/**
+ * Get the PMPro level IDs for RCP's restriction on a post type. RCP applies it instead of a post's own restriction.
+ *
+ * @since 0.1
+ *
+ * @param string $post_type The post type.
+ * @return array|false PMPro level IDs, or false if RCP does not restrict the post type.
+ */
+function pmprorcpmt_get_post_type_level_ids( $post_type ) {
+	$restricted_post_types = get_option( 'rcp_restricted_post_types', array() );
+	if ( ! is_array( $restricted_post_types ) || empty( $restricted_post_types[ $post_type ] ) ) {
+		return false;
+	}
+
+	$restrictions      = (array) $restricted_post_types[ $post_type ];
+	$membership_levels = ! empty( $restrictions['subscription_level'] ) ? $restrictions['subscription_level'] : false;
+	$access_level      = ! empty( $restrictions['access_level'] ) ? (int) $restrictions['access_level'] : 0;
+	$paid_only         = ! empty( $restrictions['is_paid'] );
+
+	return pmprorcpmt_get_pmpro_levels_for_restriction( $membership_levels, $access_level, $paid_only && empty( $membership_levels ) && empty( $access_level ) );
 }
 
 /**

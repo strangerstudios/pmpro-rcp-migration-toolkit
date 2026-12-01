@@ -1,0 +1,1150 @@
+# Copyright (C) 2026 Paid Memberships Pro
+# This file is distributed under the same license as the Paid Memberships Pro - Restrict Content Pro Migration Toolkit Add On plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Paid Memberships Pro - Restrict Content Pro Migration Toolkit Add On 0.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pmpro-restrict-content-pro-migration-toolkit\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-30T14:13:04+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: pmpro-restrict-content-pro-migration-toolkit\n"
+
+#. Plugin Name of the plugin
+#: pmpro-restrict-content-pro-migration-toolkit.php
+msgid "Paid Memberships Pro - Restrict Content Pro Migration Toolkit Add On"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: pmpro-restrict-content-pro-migration-toolkit.php
+msgid "https://www.paidmembershipspro.com/migrate-restrict-content-pro-to-pmpro/"
+msgstr ""
+
+#. Description of the plugin
+#: pmpro-restrict-content-pro-migration-toolkit.php
+msgid "Tools to help you migrate your membership site data from Restrict Content Pro (Kadence Memberships) to Paid Memberships Pro."
+msgstr ""
+
+#. Author of the plugin
+#: pmpro-restrict-content-pro-migration-toolkit.php
+msgid "Paid Memberships Pro"
+msgstr ""
+
+#. Author URI of the plugin
+#: pmpro-restrict-content-pro-migration-toolkit.php
+msgid "https://www.paidmembershipspro.com"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:18
+msgid "Migrate Content Restrictions"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:57
+msgid "Content restrictions are being migrated in the background. Refresh this page to check progress."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:64
+#: classes/class-pmprorcpmt-migration-step-users.php:86
+msgid "Please migrate or map your membership levels first."
+msgstr ""
+
+#. translators: 1: number of posts, 2: number of terms, 3: number of post types
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:77
+#, php-format
+msgid "Found RCP restriction settings on %1$d posts or pages, %2$d categories or tags, and %3$d post types."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:85
+#: classes/class-pmprorcpmt-migration-step-levels.php:68
+#: classes/class-pmprorcpmt-migration-step-other.php:48
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:114
+#: classes/class-pmprorcpmt-migration-step-users.php:132
+msgid "What Will Be Migrated"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:87
+msgid "Post and page restrictions set to specific membership levels"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:88
+msgid "\"Any membership level\" and \"any paid membership level\" restrictions (applied to all migrated levels, or all paid levels)"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:89
+msgid "Access level restrictions (applied to every level with an equal or higher RCP access level)"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:90
+msgid "Category and tag restrictions (tags require PMPro 3.8.1 or later)"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:91
+msgid "Post type restrictions for Posts and Pages (applied to every published post or page)"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:92
+msgid "Core PMPro pages such as Checkout and Account are never restricted"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:95
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:198
+#: classes/class-pmprorcpmt-migration-step-levels.php:81
+#: classes/class-pmprorcpmt-migration-step-other.php:71
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:121
+#: classes/class-pmprorcpmt-migration-step-users.php:142
+#: classes/class-pmprorcpmt-migration-step-users.php:337
+msgid "Not Migrated"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:98
+msgid "User Role Restrictions:"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:99
+msgid "PMPro restricts by membership level, not WordPress role. Content restricted only by role is listed after the migration so you can review it."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:102
+msgid "Custom Post Type Restrictions:"
+msgstr ""
+
+#. translators: %s: Link to Custom Post Type Membership Access Add On
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:106
+#, php-format
+msgid "Use the %s or specific PMPro integrations to restrict custom post types."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:107
+msgid "Custom Post Type Membership Access Add On"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:112
+msgid "Custom Taxonomy Restrictions:"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:113
+msgid "PMPro restricts categories and tags. Restrictions on other taxonomies are listed after the migration."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:116
+msgid "Posts With Their Own Restriction in a Restricted Category or Tag:"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:117
+msgid "RCP ignores category and tag restrictions on a post that has its own restriction. PMPro gives access to members of the post's levels or any of its categories' and tags' levels. Posts where this gives more levels access are listed after the migration."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:120
+msgid "[restrict] Shortcodes:"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:121
+msgid "Replace these with the PMPro [membership] shortcode or the Content Visibility block for partial content protection. Posts that use the shortcode are listed after the migration."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:124
+msgid "Excerpt and Feed Settings:"
+msgstr ""
+
+#. translators: %s: Link to PMPro advanced settings admin page
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:128
+#, php-format
+msgid "Per-post \"show excerpt\" and \"hide from feed\" choices are not copied. Configure excerpt display at %s."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:129
+msgid "Memberships > Settings > Advanced"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:134
+msgid "Drip Content:"
+msgstr ""
+
+#. translators: %s: Link to Series Add On
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:138
+#, php-format
+msgid "Use the %s to recreate drip content schedules."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:139
+msgid "Series: Drip-Feed Content Add On"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:145
+#: classes/class-pmprorcpmt-migration-step-levels.php:114
+msgid "After Migration"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:146
+msgid "Review your content restrictions by visiting protected pages logged out and as a member."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:148
+msgid "Queue Content Restriction Migrations"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:191
+#, php-format
+msgid "%d post or page restriction migrated"
+msgid_plural "%d post and page restrictions migrated"
+msgstr[0] ""
+msgstr[1] ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:192
+#, php-format
+msgid "%d category or tag restriction migrated"
+msgid_plural "%d category and tag restrictions migrated"
+msgstr[0] ""
+msgstr[1] ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:194
+#, php-format
+msgid "Post type \"%1$s\": %2$s"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:203
+#: classes/class-pmprorcpmt-migration-step-users.php:341
+msgid "Everything was migrated."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:211
+msgid "Content"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:212
+msgid "Type"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:213
+#: classes/class-pmprorcpmt-migration-step-users.php:354
+msgid "Why"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:260
+msgid "migrated"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:261
+msgid "Restricted by user role only. PMPro has no role restriction; restrict it to levels manually."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:262
+msgid "Custom post type. Use the Custom Post Type Membership Access Add On."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:263
+msgid "Taxonomy PMPro cannot restrict (PMPro restricts categories, and tags on PMPro 3.8.1 or later)."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:264
+msgid "None of the required RCP levels are mapped to a PMPro level."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:265
+msgid "Uses the RCP [restrict] shortcode. Replace it with the PMPro [membership] shortcode."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:266
+msgid "Level restriction migrated, but the extra user role requirement was not."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:267
+msgid "Level restriction migrated, but this post's restricted categories or tags give more levels access in PMPro than RCP allowed. Review its categories and tags."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:285
+msgid "Content restriction migrations have been queued and will run in the background."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:18
+msgid "Final Steps"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:45
+msgid "Once every step above shows a checkmark, review this checklist before you go live with Paid Memberships Pro."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:47
+msgid "Post-Migration Checklist"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:49
+msgid "1. Verify Membership Levels"
+msgstr ""
+
+#. translators: %s: Link to PMPro membership levels admin page
+#: classes/class-pmprorcpmt-migration-step-final.php:55
+#, php-format
+msgid "Review levels at %s"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:56
+#: classes/class-pmprorcpmt-migration-step-levels.php:120
+msgid "Memberships > Settings > Levels"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:60
+msgid "Check pricing, trials, billing limits, and expiration settings against your RCP levels"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:63
+msgid "2. Verify Members, Subscriptions, and Orders"
+msgstr ""
+
+#. translators: 1: Link to PMPro members admin page, 2: Link to PMPro subscriptions admin page
+#: classes/class-pmprorcpmt-migration-step-final.php:69
+#, php-format
+msgid "Check the %1$s and %2$s lists"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:70
+msgid "Members"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:71
+msgid "Subscriptions"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:75
+msgid "Spot-check a few members against their RCP record: level, status, expiration date, and gateway subscription ID"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:76
+msgid "Cancel any subscriptions listed as \"not linked\" in your payment gateway so those members are not billed after their access ends"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:79
+msgid "3. Connect Your Payment Gateway"
+msgstr ""
+
+#. translators: %s: Link to PMPro payment settings admin page
+#: classes/class-pmprorcpmt-migration-step-final.php:85
+#, php-format
+msgid "Confirm your gateway at %s. Use the same Stripe or PayPal account RCP used, or linked subscriptions cannot be managed."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:86
+msgid "Memberships > Settings > Payment Gateway"
+msgstr ""
+
+#. translators: %s: Link to the Stripe webhook help article
+#: classes/class-pmprorcpmt-migration-step-final.php:94
+#, php-format
+msgid "Stripe: make sure the PMPro webhook is set up so renewals and cancellations sync. See %s."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:95
+msgid "Stripe webhook troubleshooting"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:99
+msgid "Stripe: you can delete the old RCP webhook endpoint (the one ending in ?listener=stripe) in your Stripe dashboard after RCP is deactivated"
+msgstr ""
+
+#. translators: %s: Link to the Add PayPal Express Add On
+#: classes/class-pmprorcpmt-migration-step-final.php:104
+#, php-format
+msgid "PayPal: enter your PayPal API credentials. To offer PayPal next to Stripe at checkout, use the %s."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:105
+msgid "Add PayPal Express Add On"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:109
+msgid "Run a test checkout in sandbox mode, then switch to live"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:112
+msgid "4. Update Site Content and Navigation"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:114
+msgid "Point menu links at the new PMPro pages (account, levels, checkout)"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:115
+msgid "Replace RCP shortcodes such as [register_form], [subscription_details], and [restrict] with PMPro shortcodes or blocks"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:116
+msgid "Redirect the old RCP registration and account page URLs if needed"
+msgstr ""
+
+#. translators: %s: Link to PMPro email templates admin page
+#: classes/class-pmprorcpmt-migration-step-final.php:121
+#, php-format
+msgid "Customize your member emails at %s"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:122
+#: classes/class-pmprorcpmt-migration-step-other.php:90
+msgid "Memberships > Settings > Email Templates"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:128
+msgid "5. Deactivate Restrict Content Pro"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:133
+msgid "Restrict Content Pro is still active."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:135
+msgid "Both plugins restrict content and both can process renewals, so deactivate RCP once you have verified the migration. Deactivating keeps the RCP data in your database; do not delete the plugin until you no longer need it for reference."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:138
+msgid "Keep this toolkit active while PayPal subscriptions are still billing: it forwards PayPal notifications sent to RCP's old listener URL to PMPro."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:141
+msgid "Need Help?"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:144
+msgid "Restrict Content Pro Migration Guide"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:147
+msgid "PMPro Documentation"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-final.php:150
+msgid "PMPro Support"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:18
+msgid "Migrate Membership Levels"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:48
+msgid "No Restrict Content Pro membership levels found."
+msgstr ""
+
+#. translators: %d: number of RCP membership levels
+#: classes/class-pmprorcpmt-migration-step-levels.php:63
+#, php-format
+msgid "Found %d Restrict Content Pro membership level."
+msgid_plural "Found %d Restrict Content Pro membership levels."
+msgstr[0] ""
+msgstr[1] ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:70
+msgid "Membership level names and descriptions"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:71
+msgid "Price and signup fee (the fee is added to the initial payment)"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:72
+msgid "Recurring billing (billing amount, cycle number, and cycle period from the level duration)"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:73
+msgid "Membership expiration for free or non-renewing levels with a duration"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:74
+msgid "Lifetime (unlimited duration) levels as non-expiring levels"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:75
+msgid "Free trials, as a delayed first recurring payment (requires PMPro 3.9 or later)"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:76
+msgid "Payment plans (maximum renewals) as a billing cycle limit"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:77
+msgid "Level status (inactive levels will not allow new signups) and display order"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:78
+msgid "All levels are placed in one level group that follows your RCP \"multiple memberships\" setting"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:84
+msgid "User Role Granted by the Level:"
+msgstr ""
+
+#. translators: %s: Link to the Roles Add On
+#: classes/class-pmprorcpmt-migration-step-levels.php:88
+#, php-format
+msgid "Use the %s if members need a specific WordPress role."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:89
+msgid "Roles Add On"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:94
+msgid "Access Levels (0-10):"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:95
+msgid "PMPro does not use numeric access levels. They are used during the Content Restrictions step to decide which PMPro levels get access, then discarded."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:98
+msgid "What Happens After the Final Payment-Plan Payment:"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:99
+msgid "RCP's \"grant lifetime access\" / \"end membership\" choice is not copied. Review levels with a billing cycle limit and set an expiration if needed."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:102
+msgid "Exact Trial Lengths in Months or Years:"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:103
+msgid "PMPro delays the first payment by a number of days, so month and year trials are converted at 30 and 365 days."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:106
+msgid "Signup Fees on Trial Levels:"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:107
+msgid "Levels with a free trial start with a $0 initial payment."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:110
+msgid "Proration on Upgrades and Downgrades"
+msgstr ""
+
+#. translators: %s: Link to PMPro membership levels admin page
+#: classes/class-pmprorcpmt-migration-step-levels.php:119
+#, php-format
+msgid "Review your levels at %s to confirm pricing, trials, and expiration settings."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:125
+msgid "Migrate All Levels Now"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:127
+msgid "Or, map levels manually"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:147
+#: classes/class-pmprorcpmt-migration-step-users.php:352
+msgid "RCP Level"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:148
+msgid "RCP Pricing"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:149
+msgid "Access Level"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:150
+msgid "Map to PMPro Level"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:166
+msgid "Select PMPro Level"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:184
+msgid "Save Level Map"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:198
+msgid "Free, lifetime"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:201
+#: includes/functions.php:221
+msgid "Free"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:205
+msgid "lifetime"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:208
+#, php-format
+msgid "fee %s"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:211
+#, php-format
+msgid "%1$d %2$s trial"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:231
+msgid "Level migration has already been completed. To re-run the migration, please clear the existing level map first."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:240
+msgid "Restrict Content Pro Levels"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-levels.php:298
+#, php-format
+msgid "Migrated %d membership level."
+msgid_plural "Migrated %d membership levels."
+msgstr[0] ""
+msgstr[1] ""
+
+#: classes/class-pmprorcpmt-migration-step-license.php:18
+msgid "Activate License Key"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-license.php:44
+msgid "To install premium Add Ons and receive support for the Restrict Content Pro Migration Toolkit, please enter your Paid Memberships Pro license key below."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-license.php:46
+msgid "About This Step"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-license.php:47
+msgid "This is not a data migration step. Activating your PMPro license allows you to:"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-license.php:49
+msgid "Install premium PMPro Add Ons that may replace Restrict Content Pro features not covered by this migration"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-license.php:50
+msgid "Receive priority support during and after your migration"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-license.php:51
+msgid "Access automatic updates for all premium Add Ons"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-license.php:53
+msgid "If you do not have a license key, you can skip this step and continue with the migration."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-license.php:56
+msgid "Activate License"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-license.php:78
+msgid "License key activated successfully."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-license.php:80
+msgid "Invalid license key. Please try again."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:18
+#: classes/class-pmprorcpmt-migration-step-other.php:116
+msgid "Migrate Other Settings"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:51
+msgid "Membership Pages:"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:52
+msgid "Account, Billing, Cancel, Checkout, Confirmation, Orders, Levels, Login, and Profile pages will be created if PMPro has none yet."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:55
+msgid "Payment Currency:"
+msgstr ""
+
+#. translators: %s: currency code
+#: classes/class-pmprorcpmt-migration-step-other.php:59
+#, php-format
+msgid "Your RCP currency (%s) will be applied to PMPro."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:61
+msgid "Your RCP currency setting will be applied to PMPro."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:66
+msgid "Business Name and Address:"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:67
+msgid "From your RCP invoice settings. RCP stores city, state, and postal code in one line, which is copied into the PMPro City field for you to split."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:74
+msgid "Discount Codes:"
+msgstr ""
+
+#. translators: 1: number of RCP discount codes, 2: Link to PMPro discount codes admin page
+#: classes/class-pmprorcpmt-migration-step-other.php:78
+#, php-format
+msgid "%1$d RCP discount codes found. Recreate the ones you still need at %2$s."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:80
+msgid "Memberships > Discount Codes"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:85
+msgid "Email Templates and Renewal/Expiration Reminders:"
+msgstr ""
+
+#. translators: %s: Link to PMPro email templates admin page
+#: classes/class-pmprorcpmt-migration-step-other.php:89
+#, php-format
+msgid "Configure email templates and reminders at %s."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:95
+msgid "Invoice Header, Footer, Logo, and Notes"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:98
+msgid "Login Redirects, Login Sharing Prevention, and Email Verification Settings"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:101
+msgid "Group Accounts (RCP Group Accounts Add-on):"
+msgstr ""
+
+#. translators: %s: Link to Group Accounts Add On
+#: classes/class-pmprorcpmt-migration-step-other.php:105
+#, php-format
+msgid "Use the %s to enable group/corporate membership functionality."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:106
+msgid "Group Accounts Add On"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:111
+msgid "Your RCP Registration and Account Pages:"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:112
+msgid "They are left in place. Unpublish or redirect them once the new PMPro pages are live."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:135
+msgid "Membership Account"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:136
+msgid "Membership Billing"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:137
+msgid "Membership Cancel"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:138
+msgid "Membership Checkout"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:139
+msgid "Membership Confirmation"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:140
+msgid "Membership Orders"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:141
+msgid "Membership Levels"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:142
+msgid "Log In"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:143
+msgid "Your Profile"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-other.php:175
+msgid "Other settings migrated."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:18
+msgid "Migrate Custom User Fields"
+msgstr ""
+
+#. translators: %s: Link to PMPro user fields admin page
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:97
+#, php-format
+msgid "Created these user fields in the \"More Information\" group. Review them at %s."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:98
+msgid "Memberships > Settings > User Fields"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:112
+msgid "Restrict Content Pro has no field builder. Custom registration fields are added with code and saved to user meta. PMPro User Fields read and write user meta with the same key, so existing values carry over without copying any data."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:116
+msgid "A PMPro text field for each user meta key you select, shown on the member profile and at checkout"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:117
+msgid "Existing values for those keys (they stay where they are in user meta)"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:118
+msgid "Existing PMPro user field groups are preserved"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:124
+msgid "Field Types, Labels, Options, and Validation:"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:125
+msgid "These lived in your RCP custom code. Every field is created as a text field labeled from its meta key; change the type, label, and options in the PMPro User Fields settings."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:128
+msgid "The Custom Code Itself:"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:129
+msgid "Remove the RCP field code (hooks such as rcp_after_password_registration_field) once the PMPro fields are working."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:135
+msgid "No custom user meta was found for your RCP customers."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:136
+msgid "Mark This Step Complete"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:141
+msgid "Custom User Meta Found on RCP Customers"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:142
+msgid "Select only the keys that hold member profile data. Other plugins also store user meta, so not every key below is an RCP field."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:147
+msgid "Meta Key"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:148
+msgid "Customers With a Value"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:161
+msgid "Create User Fields"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:185
+msgid "Select at least one meta key to create user fields."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:189
+msgid "More Information"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-user-fields.php:247
+msgid "User fields created."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:18
+msgid "Migrate Members and Subscriptions"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:79
+msgid "Members are being migrated in the background. Refresh this page to check progress."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:101
+msgid "Warning: Existing membership data was found in Paid Memberships Pro. Migrating members from Restrict Content Pro may change existing memberships for the same users. Please make sure you have a backup of your database before proceeding."
+msgstr ""
+
+#. translators: 1: number of customers, 2: number of payments
+#: classes/class-pmprorcpmt-migration-step-users.php:109
+#, php-format
+msgid "Found %1$d RCP customers and %2$d payments."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:118
+msgid "RCP Membership Status"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:119
+msgid "Memberships"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:134
+msgid "Active and cancelled-but-not-yet-expired RCP memberships become active PMPro memberships"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:135
+msgid "Lifetime memberships are migrated as non-expiring memberships"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:136
+msgid "Expired memberships are added to each member's history with an \"expired\" status (no expiration emails are sent)"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:137
+msgid "Membership start dates, end dates, and billing amounts"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:138
+msgid "RCP payments become PMPro orders (abandoned payments are skipped)"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:139
+msgid "Active Stripe and PayPal subscriptions are linked to PMPro using their existing gateway subscription IDs, so members keep paying without re-entering a card (choose below)"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:145
+msgid "Braintree, 2Checkout, Authorize.net, and Other Gateway Subscriptions:"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:146
+msgid "These members keep access until their current RCP expiration date and will need to check out again to renew. Cancel these subscriptions in your payment gateway so members are not billed twice."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:149
+msgid "Pending Memberships:"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:150
+msgid "Memberships that never completed checkout are skipped."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:153
+msgid "Disabled Memberships:"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:154
+msgid "Memberships an admin disabled in RCP are skipped."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:157
+msgid "Customer and Membership Notes, Login IPs, and Email Verification Status"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:160
+msgid "Payment Tax and Discount Details:"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:161
+msgid "Orders keep the payment total and subtotal. Discount code usage and RCP account credits are not carried over."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:165
+msgid "Active Gateway Subscriptions"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:169
+msgid "No active, auto-renewing gateway subscriptions were found."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:189
+msgid "cannot be linked, see \"Not Migrated\" above"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:203
+#, php-format
+msgid "Link %d active Stripe subscription to PMPro"
+msgid_plural "Link %d active Stripe subscriptions to PMPro"
+msgstr[0] ""
+msgstr[1] ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:213
+#, php-format
+msgid "Link %d active PayPal subscription to PMPro"
+msgid_plural "Link %d active PayPal subscriptions to PMPro"
+msgstr[0] ""
+msgstr[1] ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:216
+msgid "After you deactivate RCP, PayPal notifications sent to RCP's old listener URL are forwarded to PMPro. Enter your PayPal API credentials in Memberships > Settings > Payment Gateway so PMPro can cancel these subscriptions."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:233
+msgid "Stripe subscriptions can only be managed from the same Stripe account RCP used. Confirm the API keys for that account below. Leave both keys blank if you have already connected that Stripe account in PMPro's payment settings."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:236
+msgid "Stripe Publishable Key"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:240
+msgid "Stripe Secret Key"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:261
+msgid "Gateway Environment:"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:263
+msgid "Live/Production"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:264
+msgid "Sandbox/Testing"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:266
+msgid "Defaults to RCP's sandbox mode setting."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:272
+msgid "Important Notes"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:274
+msgid "The migration runs in the background using Action Scheduler. Large sites may take some time to complete."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:275
+msgid "Disconnect your RCP payment gateway or put the site in maintenance mode first so no new RCP signups or renewals happen during the migration."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:278
+msgid "Queue Member Migrations"
+msgstr ""
+
+#. translators: %d: number of members
+#: classes/class-pmprorcpmt-migration-step-users.php:312
+#, php-format
+msgid "Migrated %d RCP customers."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:316
+msgid "View Members"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:317
+msgid "View Subscriptions"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:318
+msgid "View Orders"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:323
+msgid "Result"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:324
+msgid "RCP Memberships"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:351
+msgid "Member"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:353
+msgid "Gateway"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:375
+#, php-format
+msgid "Showing 100 of %d items."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:386
+msgid "Active, gateway subscription linked (keeps billing)"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:387
+msgid "Active, lifetime (never expires)"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:388
+msgid "Active until the RCP expiration date"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:389
+msgid "Expired (added to membership history)"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:390
+msgid "Recurring subscription not linked: access ends at the RCP expiration date. Cancel it at the gateway."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:391
+msgid "Subscription could not be linked (it may already exist in PMPro)"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:392
+msgid "Skipped: pending, never completed checkout"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:393
+msgid "Skipped: disabled in RCP"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:394
+msgid "Skipped: RCP level is not mapped to a PMPro level"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:395
+msgid "Merged: older membership for the same level"
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:435
+msgid "The Stripe webhook could not be set up automatically. Please check Memberships > Settings > Payment Gateway."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-users.php:452
+msgid "Member migrations have been queued and will run in the background."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step.php:52
+msgid "Nonce verification failed. Please try again."
+msgstr ""
+
+#: includes/functions.php:220
+msgid "Manual Payment"
+msgstr ""
+
+#: includes/functions.php:226
+msgid "None"
+msgstr ""
+
+#: pmpro-restrict-content-pro-migration-toolkit.php:31
+#: pmpro-restrict-content-pro-migration-toolkit.php:74
+msgid "Restrict Content Pro Migration Toolkit"
+msgstr ""
+
+#: pmpro-restrict-content-pro-migration-toolkit.php:32
+msgid "RCP Migration Toolkit"
+msgstr ""
+
+#: pmpro-restrict-content-pro-migration-toolkit.php:51
+msgid "The Restrict Content Pro Migration Toolkit requires Paid Memberships Pro. Please install and activate Paid Memberships Pro to use the migration tools."
+msgstr ""
+
+#: pmpro-restrict-content-pro-migration-toolkit.php:80
+msgid "This toolkit requires a newer version of Paid Memberships Pro that includes Action Scheduler. Please update Paid Memberships Pro and try again."
+msgstr ""
+
+#: pmpro-restrict-content-pro-migration-toolkit.php:89
+msgid "No Restrict Content Pro (Kadence Memberships) data was found in this database. The toolkit looks for the RCP membership levels, customers, and memberships tables created by Restrict Content Pro 3.0 or later."
+msgstr ""
+
+#: pmpro-restrict-content-pro-migration-toolkit.php:103
+msgid "This toolkit moves your Restrict Content Pro (now Kadence Memberships) membership levels, members, active subscriptions, content restrictions, and custom user fields into Paid Memberships Pro."
+msgstr ""
+
+#: pmpro-restrict-content-pro-migration-toolkit.php:104
+#, php-format
+msgid "Back up your database first, then work through the steps below in order. For the full process, see our %s."
+msgstr ""
+
+#: pmpro-restrict-content-pro-migration-toolkit.php:104
+msgid "Restrict Content Pro migration guide"
+msgstr ""

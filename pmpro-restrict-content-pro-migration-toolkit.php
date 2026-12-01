@@ -1,13 +1,15 @@
 <?php
 /*
 Plugin Name: Paid Memberships Pro - Restrict Content Pro Migration Toolkit Add On
-Plugin URI: https://www.paidmembershipspro.com/migrate-restrict-content-pro-to-pmpro/
+Plugin URI: https://www.paidmembershipspro.com/add-ons/pmpro-restrict-content-pro-migration-toolkit-add-on/
 Description: Tools to help you migrate your membership site data from Restrict Content Pro (Kadence Memberships) to Paid Memberships Pro.
 Version: 0.1
 Author: Paid Memberships Pro
 Author URI: https://www.paidmembershipspro.com
 Text Domain: pmpro-restrict-content-pro-migration-toolkit
 Domain Path: /languages
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
 
 define( 'PMPRORCPMT_DIR', dirname( __FILE__ ) );
@@ -101,7 +103,7 @@ function pmprorcpmt_page() {
 		PMProRCPMT_Migration_Step_Final::maybe_process_step();
 		?>
 		<p><?php esc_html_e( 'This toolkit moves your Restrict Content Pro (now Kadence Memberships) membership levels, members, active subscriptions, content restrictions, and custom user fields into Paid Memberships Pro.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></p>
-		<p><?php printf( esc_html__( 'Back up your database first, then work through the steps below in order. For the full process, see our %s.', 'pmpro-restrict-content-pro-migration-toolkit' ), '<a href="https://www.paidmembershipspro.com/migrate-restrict-content-pro-to-pmpro/" target="_blank">' . esc_html__( 'Restrict Content Pro migration guide', 'pmpro-restrict-content-pro-migration-toolkit' ) . '</a>' ); ?></p>
+		<p><?php /* translators: %s: Link to the migration guide */ printf( esc_html__( 'Back up your database first, then work through the steps below in order. For the full process, see our %s.', 'pmpro-restrict-content-pro-migration-toolkit' ), '<a href="https://www.paidmembershipspro.com/migrate-restrict-content-pro-to-pmpro/" target="_blank">' . esc_html__( 'Restrict Content Pro migration guide', 'pmpro-restrict-content-pro-migration-toolkit' ) . '</a>' ); ?></p>
 		<?php
 		PMProRCPMT_Migration_Step_License::display_step();
 		PMProRCPMT_Migration_Step_Levels::display_step();
