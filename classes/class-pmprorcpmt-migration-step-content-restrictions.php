@@ -88,7 +88,7 @@ class PMProRCPMT_Migration_Step_Content_Restrictions extends PMProRCPMT_Migratio
 			<li><?php esc_html_e( '"Any membership level" and "any paid membership level" restrictions (applied to all migrated levels, or all paid levels)', 'pmpro-rcp-migration-toolkit' ); ?></li>
 			<li><?php esc_html_e( 'Access level restrictions (applied to every level with an equal or higher RCP access level)', 'pmpro-rcp-migration-toolkit' ); ?></li>
 			<li><?php esc_html_e( 'Category and tag restrictions (tags require PMPro 3.8.1 or later)', 'pmpro-rcp-migration-toolkit' ); ?></li>
-			<li><?php esc_html_e( 'Post type restrictions for Posts and Pages (applied to every published post or page)', 'pmpro-rcp-migration-toolkit' ); ?></li>
+			<li><?php esc_html_e( 'Post type restrictions for Posts and Pages (applied to every post or page, including drafts and scheduled posts)', 'pmpro-rcp-migration-toolkit' ); ?></li>
 			<li><?php esc_html_e( 'Core PMPro pages such as Checkout and Account are never restricted', 'pmpro-rcp-migration-toolkit' ); ?></li>
 		</ul>
 
@@ -113,8 +113,8 @@ class PMProRCPMT_Migration_Step_Content_Restrictions extends PMProRCPMT_Migratio
 				<?php esc_html_e( 'PMPro restricts categories and tags. Restrictions on other taxonomies are listed after the migration.', 'pmpro-rcp-migration-toolkit' ); ?>
 			</li>
 			<li>
-				<strong><?php esc_html_e( 'Posts With Their Own Restriction in a Restricted Category or Tag:', 'pmpro-rcp-migration-toolkit' ); ?></strong>
-				<?php esc_html_e( 'RCP ignores category and tag restrictions on a post that has its own restriction. PMPro gives access to members of the post\'s levels or any of its categories\' and tags\' levels. Posts where this gives more levels access are listed after the migration.', 'pmpro-rcp-migration-toolkit' ); ?>
+				<strong><?php esc_html_e( 'Content With Several Restrictions and None of Its Own:', 'pmpro-rcp-migration-toolkit' ); ?></strong>
+				<?php esc_html_e( 'When a post has no restriction of its own but is in more than one restricted category or tag, or is in a restricted category or tag under a post type restriction, RCP requires members to pass every one of those restrictions. PMPro gives access to members of any of them. Review content like this after the migration.', 'pmpro-rcp-migration-toolkit' ); ?>
 			</li>
 			<li>
 				<strong><?php esc_html_e( '[restrict] Shortcodes:', 'pmpro-rcp-migration-toolkit' ); ?></strong>
@@ -258,14 +258,13 @@ class PMProRCPMT_Migration_Step_Content_Restrictions extends PMProRCPMT_Migratio
 	static public function get_outcome_labels() {
 		return array(
 			'migrated'                   => __( 'migrated', 'pmpro-rcp-migration-toolkit' ),
-			'skipped_post_type_rule'     => __( 'RCP applies the post type restriction to this content instead of its own restriction, so only the post type restriction was migrated.', 'pmpro-rcp-migration-toolkit' ),
 			'skipped_role_only'          => __( 'Restricted by user role only. PMPro has no role restriction; restrict it to levels manually.', 'pmpro-rcp-migration-toolkit' ),
 			'skipped_post_type'          => __( 'Custom post type. Use the Custom Post Type Membership Access Add On.', 'pmpro-rcp-migration-toolkit' ),
 			'skipped_taxonomy'           => __( 'Taxonomy PMPro cannot restrict (PMPro restricts categories, and tags on PMPro 3.8.1 or later).', 'pmpro-rcp-migration-toolkit' ),
 			'skipped_no_matching_levels' => __( 'None of the required RCP levels are mapped to a PMPro level.', 'pmpro-rcp-migration-toolkit' ),
 			'shortcode'                  => __( 'Uses the RCP [restrict] shortcode. Replace it with the PMPro [membership] shortcode.', 'pmpro-rcp-migration-toolkit' ),
 			'partial_role'               => __( 'Level restriction migrated, but the extra user role requirement was not.', 'pmpro-rcp-migration-toolkit' ),
-			'term_widens'                => __( 'Level restriction migrated, but this post\'s restricted categories or tags give more levels access in PMPro than RCP allowed. Review its categories and tags.', 'pmpro-rcp-migration-toolkit' ),
+			'post_type_rule'             => __( 'Migrated using the post type restriction, which RCP applies instead of this post\'s own restriction.', 'pmpro-rcp-migration-toolkit' ),
 		);
 	}
 

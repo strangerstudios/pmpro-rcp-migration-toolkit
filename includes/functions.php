@@ -297,55 +297,25 @@ function pmprorcpmt_get_restrictable_taxonomies() {
 }
 
 /**
- * Get the PMPro level IDs that a post's restricted terms (categories, tags) grant access to.
- *
- * @since 0.1
- *
- * @param int $post_id The post ID.
- * @return array PMPro level IDs.
- */
-function pmprorcpmt_get_post_term_level_ids( $post_id ) {
-	global $wpdb;
-
-	$taxonomies = array_intersect( pmprorcpmt_get_restrictable_taxonomies(), get_object_taxonomies( get_post_type( $post_id ) ) );
-	if ( empty( $taxonomies ) ) {
-		return array();
-	}
-
-	$term_ids = wp_get_object_terms( $post_id, array_values( $taxonomies ), array( 'fields' => 'ids' ) );
-	if ( empty( $term_ids ) || is_wp_error( $term_ids ) ) {
-		return array();
-	}
-
-	$term_ids = implode( ',', array_map( 'intval', $term_ids ) );
-	return array_map( 'intval', $wpdb->get_col( "SELECT DISTINCT mc.membership_id FROM {$wpdb->pmpro_memberships_categories} mc INNER JOIN {$wpdb->pmpro_membership_levels} ml ON ml.id = mc.membership_id WHERE mc.category_id IN ( $term_ids )" ) );
-}
-
-/**
- * Get the PMPro level IDs that a post is restricted to directly, including post type restrictions.
- *
- * @since 0.1
- *
- * @param int $post_id The post ID.
- * @return array
- */
-function pmprorcpmt_get_post_level_ids( $post_id ) {
-	global $wpdb;
-
-	return array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT mp.membership_id FROM {$wpdb->pmpro_memberships_pages} mp INNER JOIN {$wpdb->pmpro_membership_levels} ml ON ml.id = mp.membership_id WHERE mp.page_id = %d", intval( $post_id ) ) ) );
-}
-
-/**
- * Check whether RCP has a post type restriction for a post type. RCP ignores a post's own restriction when one exists.
+ * Get the PMPro level IDs for RCP's restriction on a post type. RCP applies it instead of a post's own restriction.
  *
  * @since 0.1
  *
  * @param string $post_type The post type.
- * @return bool
+ * @return array|false PMPro level IDs, or false if RCP does not restrict the post type.
  */
-function pmprorcpmt_has_rcp_post_type_restriction( $post_type ) {
+function pmprorcpmt_get_post_type_level_ids( $post_type ) {
 	$restricted_post_types = get_option( 'rcp_restricted_post_types', array() );
-	return is_array( $restricted_post_types ) && ! empty( $restricted_post_types[ $post_type ] );
+	if ( ! is_array( $restricted_post_types ) || empty( $restricted_post_types[ $post_type ] ) ) {
+		return false;
+	}
+
+	$restrictions      = (array) $restricted_post_types[ $post_type ];
+	$membership_levels = ! empty( $restrictions['subscription_level'] ) ? $restrictions['subscription_level'] : false;
+	$access_level      = ! empty( $restrictions['access_level'] ) ? (int) $restrictions['access_level'] : 0;
+	$paid_only         = ! empty( $restrictions['is_paid'] );
+
+	return pmprorcpmt_get_pmpro_levels_for_restriction( $membership_levels, $access_level, $paid_only && empty( $membership_levels ) && empty( $access_level ) );
 }
 
 /**

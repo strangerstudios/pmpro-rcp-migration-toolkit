@@ -35,4 +35,4 @@ Member migrations run in the background with Action Scheduler and do not send me
 == Changelog ==
 = 0.1 - 2026-11-30 =
 * First version. Built on the MemberPress Migration Toolkit, including its fixes: lifetime memberships migrate as non-expiring, already-expired memberships are migrated with an 'expired' status (no "Membership Expired" email blast), content restriction inserts use INSERT IGNORE, existing PMPro user field groups are preserved, core PMPro pages are never restricted, user migrations are queued in batches, and dependency guards stop the background tasks if Paid Memberships Pro is deactivated.
-* Category and tag restrictions migrate to PMPro term restrictions. Posts whose categories or tags would give more levels access in PMPro than in RCP are listed for review.
+* Category and tag restrictions migrate to PMPro term restrictions. A post's own restriction combined with its categories and tags behaves the same in PMPro as in RCP. Posts and pages under an RCP post type restriction use that restriction, as RCP does, including drafts and scheduled posts.
