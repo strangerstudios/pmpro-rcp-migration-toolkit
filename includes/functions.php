@@ -217,13 +217,13 @@ function pmprorcpmt_get_gateway_label( $rcp_gateway ) {
 		'braintree'       => 'Braintree',
 		'twocheckout'     => '2Checkout',
 		'authorizenet'    => 'Authorize.net',
-		'manual'          => __( 'Manual Payment', 'pmpro-restrict-content-pro-migration-toolkit' ),
-		'free'            => __( 'Free', 'pmpro-restrict-content-pro-migration-toolkit' ),
+		'manual'          => __( 'Manual Payment', 'pmpro-rcp-migration-toolkit' ),
+		'free'            => __( 'Free', 'pmpro-rcp-migration-toolkit' ),
 	);
 	$rcp_gateway = strtolower( (string) $rcp_gateway );
 
 	if ( '' === $rcp_gateway ) {
-		return __( 'None', 'pmpro-restrict-content-pro-migration-toolkit' );
+		return __( 'None', 'pmpro-rcp-migration-toolkit' );
 	}
 
 	return isset( $labels[ $rcp_gateway ] ) ? $labels[ $rcp_gateway ] : $rcp_gateway;

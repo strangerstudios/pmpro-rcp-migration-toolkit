@@ -28,7 +28,7 @@ Member migrations run in the background with Action Scheduler and do not send me
 
 == Installation ==
 
-1. Upload the `pmpro-restrict-content-pro-migration-toolkit` folder to the `/wp-content/plugins/` directory.
+1. Upload the `pmpro-rcp-migration-toolkit` folder to the `/wp-content/plugins/` directory.
 1. Activate the plugin through the 'Plugins' menu in WordPress.
 1. Navigate to Memberships > RCP Migration Toolkit and follow the steps in order.
 

@@ -15,7 +15,7 @@ class PMProRCPMT_Migration_Step_User_Fields extends PMProRCPMT_Migration_Step {
 	 * @return string The step name.
 	 */
 	static public function get_step_name() {
-		return esc_html__( 'Migrate Custom User Fields', 'pmpro-restrict-content-pro-migration-toolkit' );
+		return esc_html__( 'Migrate Custom User Fields', 'pmpro-rcp-migration-toolkit' );
 	}
 
 	/**
@@ -94,8 +94,8 @@ class PMProRCPMT_Migration_Step_User_Fields extends PMProRCPMT_Migration_Step {
 				<?php
 				printf(
 					/* translators: %s: Link to PMPro user fields admin page */
-					esc_html__( 'Created these user fields in the "More Information" group. Review them at %s.', 'pmpro-restrict-content-pro-migration-toolkit' ),
-					'<a href="' . esc_url( admin_url( 'admin.php?page=pmpro-userfields' ) ) . '">' . esc_html__( 'Memberships > Settings > User Fields', 'pmpro-restrict-content-pro-migration-toolkit' ) . '</a>'
+					esc_html__( 'Created these user fields in the "More Information" group. Review them at %s.', 'pmpro-rcp-migration-toolkit' ),
+					'<a href="' . esc_url( admin_url( 'admin.php?page=pmpro-userfields' ) ) . '">' . esc_html__( 'Memberships > Settings > User Fields', 'pmpro-rcp-migration-toolkit' ) . '</a>'
 				);
 				?>
 			</p>
@@ -109,43 +109,43 @@ class PMProRCPMT_Migration_Step_User_Fields extends PMProRCPMT_Migration_Step {
 
 		$candidates = static::get_candidate_meta_keys();
 		?>
-		<p><?php esc_html_e( 'Restrict Content Pro has no field builder. Custom registration fields are added with code and saved to user meta. PMPro User Fields read and write user meta with the same key, so existing values carry over without copying any data.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></p>
+		<p><?php esc_html_e( 'Restrict Content Pro has no field builder. Custom registration fields are added with code and saved to user meta. PMPro User Fields read and write user meta with the same key, so existing values carry over without copying any data.', 'pmpro-rcp-migration-toolkit' ); ?></p>
 
-		<h4><?php esc_html_e( 'What Will Be Migrated', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></h4>
+		<h4><?php esc_html_e( 'What Will Be Migrated', 'pmpro-rcp-migration-toolkit' ); ?></h4>
 		<ul>
-			<li><?php esc_html_e( 'A PMPro text field for each user meta key you select, shown on the member profile and at checkout', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
-			<li><?php esc_html_e( 'Existing values for those keys (they stay where they are in user meta)', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
-			<li><?php esc_html_e( 'Existing PMPro user field groups are preserved', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></li>
+			<li><?php esc_html_e( 'A PMPro text field for each user meta key you select, shown on the member profile and at checkout', 'pmpro-rcp-migration-toolkit' ); ?></li>
+			<li><?php esc_html_e( 'Existing values for those keys (they stay where they are in user meta)', 'pmpro-rcp-migration-toolkit' ); ?></li>
+			<li><?php esc_html_e( 'Existing PMPro user field groups are preserved', 'pmpro-rcp-migration-toolkit' ); ?></li>
 		</ul>
 
-		<h4><?php esc_html_e( 'Not Migrated', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></h4>
+		<h4><?php esc_html_e( 'Not Migrated', 'pmpro-rcp-migration-toolkit' ); ?></h4>
 		<ul>
 			<li>
-				<strong><?php esc_html_e( 'Field Types, Labels, Options, and Validation:', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
-				<?php esc_html_e( 'These lived in your RCP custom code. Every field is created as a text field labeled from its meta key; change the type, label, and options in the PMPro User Fields settings.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?>
+				<strong><?php esc_html_e( 'Field Types, Labels, Options, and Validation:', 'pmpro-rcp-migration-toolkit' ); ?></strong>
+				<?php esc_html_e( 'These lived in your RCP custom code. Every field is created as a text field labeled from its meta key; change the type, label, and options in the PMPro User Fields settings.', 'pmpro-rcp-migration-toolkit' ); ?>
 			</li>
 			<li>
-				<strong><?php esc_html_e( 'The Custom Code Itself:', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></strong>
-				<?php esc_html_e( 'Remove the RCP field code (hooks such as rcp_after_password_registration_field) once the PMPro fields are working.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?>
+				<strong><?php esc_html_e( 'The Custom Code Itself:', 'pmpro-rcp-migration-toolkit' ); ?></strong>
+				<?php esc_html_e( 'Remove the RCP field code (hooks such as rcp_after_password_registration_field) once the PMPro fields are working.', 'pmpro-rcp-migration-toolkit' ); ?>
 			</li>
 		</ul>
 		<?php
 		if ( empty( $candidates ) ) {
 			?>
-			<p><em><?php esc_html_e( 'No custom user meta was found for your RCP customers.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></em></p>
-			<button class="button" type="submit" name="pmprorcpmt_user_fields_none" value="1"><?php esc_html_e( 'Mark This Step Complete', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></button>
+			<p><em><?php esc_html_e( 'No custom user meta was found for your RCP customers.', 'pmpro-rcp-migration-toolkit' ); ?></em></p>
+			<button class="button" type="submit" name="pmprorcpmt_user_fields_none" value="1"><?php esc_html_e( 'Mark This Step Complete', 'pmpro-rcp-migration-toolkit' ); ?></button>
 			<?php
 			return;
 		}
 		?>
-		<h4><?php esc_html_e( 'Custom User Meta Found on RCP Customers', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></h4>
-		<p class="description"><?php esc_html_e( 'Select only the keys that hold member profile data. Other plugins also store user meta, so not every key below is an RCP field.', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></p>
+		<h4><?php esc_html_e( 'Custom User Meta Found on RCP Customers', 'pmpro-rcp-migration-toolkit' ); ?></h4>
+		<p class="description"><?php esc_html_e( 'Select only the keys that hold member profile data. Other plugins also store user meta, so not every key below is an RCP field.', 'pmpro-rcp-migration-toolkit' ); ?></p>
 		<table class="widefat striped" style="max-width: 600px;">
 			<thead>
 				<tr>
 					<th class="check-column"></th>
-					<th><?php esc_html_e( 'Meta Key', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></th>
-					<th><?php esc_html_e( 'Customers With a Value', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></th>
+					<th><?php esc_html_e( 'Meta Key', 'pmpro-rcp-migration-toolkit' ); ?></th>
+					<th><?php esc_html_e( 'Customers With a Value', 'pmpro-rcp-migration-toolkit' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -158,7 +158,7 @@ class PMProRCPMT_Migration_Step_User_Fields extends PMProRCPMT_Migration_Step {
 				<?php } ?>
 			</tbody>
 		</table>
-		<p><button class="button button-primary" type="submit"><?php esc_html_e( 'Create User Fields', 'pmpro-restrict-content-pro-migration-toolkit' ); ?></button></p>
+		<p><button class="button button-primary" type="submit"><?php esc_html_e( 'Create User Fields', 'pmpro-rcp-migration-toolkit' ); ?></button></p>
 		<?php
 	}
 
@@ -182,11 +182,11 @@ class PMProRCPMT_Migration_Step_User_Fields extends PMProRCPMT_Migration_Step {
 			}
 		}
 		if ( empty( $meta_keys ) ) {
-			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'Select at least one meta key to create user fields.', 'pmpro-restrict-content-pro-migration-toolkit' ) . '</p></div>';
+			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'Select at least one meta key to create user fields.', 'pmpro-rcp-migration-toolkit' ) . '</p></div>';
 			return;
 		}
 
-		$group_name = __( 'More Information', 'pmpro-restrict-content-pro-migration-toolkit' );
+		$group_name = __( 'More Information', 'pmpro-rcp-migration-toolkit' );
 		$user_fields_settings = get_option( 'pmpro_user_fields_settings', array() );
 		if ( ! is_array( $user_fields_settings ) ) {
 			$user_fields_settings = array();
@@ -244,6 +244,6 @@ class PMProRCPMT_Migration_Step_User_Fields extends PMProRCPMT_Migration_Step {
 		update_option( 'pmpro_user_fields_settings', $user_fields_settings, false );
 		update_option( 'pmprorcpmt_user_fields_migrated', array_values( $meta_keys ), false );
 
-		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'User fields created.', 'pmpro-restrict-content-pro-migration-toolkit' ) . '</p></div>';
+		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'User fields created.', 'pmpro-rcp-migration-toolkit' ) . '</p></div>';
 	}
 }
