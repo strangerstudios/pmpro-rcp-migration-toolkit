@@ -484,6 +484,9 @@ function pmprorcpmt_migrate_post_restrictions( $post_ids ) {
 			$outcome = 'unrestricted';
 		} elseif ( ! in_array( $post->post_type, array( 'post', 'page' ), true ) ) {
 			$outcome = 'skipped_post_type';
+		} elseif ( pmprorcpmt_has_rcp_post_type_restriction( $post->post_type ) ) {
+			// RCP applies the post type restriction instead of the post's own restriction.
+			$outcome = 'skipped_post_type_rule';
 		} else {
 			$pmpro_level_ids = array();
 			if ( ! empty( $membership_levels ) || ! empty( $access_level ) || $is_paid ) {
@@ -497,7 +500,7 @@ function pmprorcpmt_migrate_post_restrictions( $post_ids ) {
 					$notes[] = 'role';
 				}
 				// RCP ignores term restrictions on posts with their own restriction; PMPro grants access through either.
-				if ( array_diff( pmprorcpmt_get_post_term_level_ids( $post_id ), $pmpro_level_ids ) ) {
+				if ( array_diff( pmprorcpmt_get_post_term_level_ids( $post_id ), pmprorcpmt_get_post_level_ids( $post_id ) ) ) {
 					$notes[] = 'term_widens';
 				}
 			} elseif ( empty( $membership_levels ) && empty( $access_level ) && ! $is_paid ) {

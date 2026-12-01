@@ -258,6 +258,7 @@ class PMProRCPMT_Migration_Step_Content_Restrictions extends PMProRCPMT_Migratio
 	static public function get_outcome_labels() {
 		return array(
 			'migrated'                   => __( 'migrated', 'pmpro-rcp-migration-toolkit' ),
+			'skipped_post_type_rule'     => __( 'RCP applies the post type restriction to this content instead of its own restriction, so only the post type restriction was migrated.', 'pmpro-rcp-migration-toolkit' ),
 			'skipped_role_only'          => __( 'Restricted by user role only. PMPro has no role restriction; restrict it to levels manually.', 'pmpro-rcp-migration-toolkit' ),
 			'skipped_post_type'          => __( 'Custom post type. Use the Custom Post Type Membership Access Add On.', 'pmpro-rcp-migration-toolkit' ),
 			'skipped_taxonomy'           => __( 'Taxonomy PMPro cannot restrict (PMPro restricts categories, and tags on PMPro 3.8.1 or later).', 'pmpro-rcp-migration-toolkit' ),
