@@ -3,13 +3,13 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Paid Memberships Pro - Restrict Content Pro Migration Toolkit Add On 0.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pmpro-rcp-migration-toolkit\n"
+"Report-Msgid-Bugs-To: https://github.com/strangerstudios/pmpro-rcp-migration-toolkit/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T19:13:39+00:00\n"
+"POT-Creation-Date: 2026-12-01T03:23:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: pmpro-rcp-migration-toolkit\n"
@@ -229,34 +229,38 @@ msgid "migrated"
 msgstr ""
 
 #: classes/class-pmprorcpmt-migration-step-content-restrictions.php:261
-msgid "Restricted by user role only. PMPro has no role restriction; restrict it to levels manually."
+msgid "RCP applies the post type restriction to this content instead of its own restriction, so only the post type restriction was migrated."
 msgstr ""
 
 #: classes/class-pmprorcpmt-migration-step-content-restrictions.php:262
-msgid "Custom post type. Use the Custom Post Type Membership Access Add On."
+msgid "Restricted by user role only. PMPro has no role restriction; restrict it to levels manually."
 msgstr ""
 
 #: classes/class-pmprorcpmt-migration-step-content-restrictions.php:263
-msgid "Taxonomy PMPro cannot restrict (PMPro restricts categories, and tags on PMPro 3.8.1 or later)."
+msgid "Custom post type. Use the Custom Post Type Membership Access Add On."
 msgstr ""
 
 #: classes/class-pmprorcpmt-migration-step-content-restrictions.php:264
-msgid "None of the required RCP levels are mapped to a PMPro level."
+msgid "Taxonomy PMPro cannot restrict (PMPro restricts categories, and tags on PMPro 3.8.1 or later)."
 msgstr ""
 
 #: classes/class-pmprorcpmt-migration-step-content-restrictions.php:265
-msgid "Uses the RCP [restrict] shortcode. Replace it with the PMPro [membership] shortcode."
+msgid "None of the required RCP levels are mapped to a PMPro level."
 msgstr ""
 
 #: classes/class-pmprorcpmt-migration-step-content-restrictions.php:266
-msgid "Level restriction migrated, but the extra user role requirement was not."
+msgid "Uses the RCP [restrict] shortcode. Replace it with the PMPro [membership] shortcode."
 msgstr ""
 
 #: classes/class-pmprorcpmt-migration-step-content-restrictions.php:267
+msgid "Level restriction migrated, but the extra user role requirement was not."
+msgstr ""
+
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:268
 msgid "Level restriction migrated, but this post's restricted categories or tags give more levels access in PMPro than RCP allowed. Review its categories and tags."
 msgstr ""
 
-#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:285
+#: classes/class-pmprorcpmt-migration-step-content-restrictions.php:286
 msgid "Content restriction migrations have been queued and will run in the background."
 msgstr ""
 

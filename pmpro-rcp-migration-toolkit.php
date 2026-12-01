@@ -23,7 +23,7 @@ require_once PMPRORCPMT_DIR . '/includes/background-tasks.php';
  * @since 0.1
  */
 function pmprorcpmt_load_textdomain() {
-	load_plugin_textdomain( 'pmpro-rcp-migration-toolkit', false, plugin_basename( PMPRORCPMT_DIR ) . '/languages' );
+	load_plugin_textdomain( 'pmpro-rcp-migration-toolkit', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 }
 add_action( 'init', 'pmprorcpmt_load_textdomain' );
 

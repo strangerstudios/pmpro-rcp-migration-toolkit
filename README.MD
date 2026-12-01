@@ -12,7 +12,7 @@ For more information please visit [www.paidmembershipspro.com/add-ons/pmpro-rcp-
 ## Installation ##
 For detailed installation steps, visit the [documentation](https://www.paidmembershipspro.com/add-ons/pmpro-rcp-migration-toolkit-add-on/) page.
 
-1. Download the current development ZIP file directly: `https://github.com/strangerstudios/pmpro-rcp-migration-toolkit/archive/dev.zip`
+1. Download the current development ZIP file directly: `https://github.com/strangerstudios/pmpro-rcp-migration-toolkit/archive/main.zip`
 
 **Please ensure that once installing this version of the plugin to remove `-dev` from the plugin's folder name.**
 
